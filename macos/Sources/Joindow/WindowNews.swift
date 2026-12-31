@@ -7,7 +7,8 @@ final class WindowNews {
     private var observers: [pid_t: AXObserver] = [:]
     /// Adding one waits for the app to answer.
     private let queue = DispatchQueue(label: "joindow.news", qos: .utility, attributes: .concurrent)
-    var onNews: () -> Void = {}
+    /// True when another window came forward, which is worth looking at right away.
+    var onNews: (Bool) -> Void = { _ in }
 
     /// Only the apps of these windows, and no others.
     func follow(_ wins: [Win]) {
@@ -19,9 +20,10 @@ final class WindowNews {
         let me = Unmanaged.passUnretained(self).toOpaque()
         for pid in pids where observers[pid] == nil {
             var made: AXObserver?
-            let hear: AXObserverCallback = { _, _, _, me in
+            let hear: AXObserverCallback = { _, _, name, me in
                 guard let me else { return }
-                MainActor.assumeIsolated { Unmanaged<WindowNews>.fromOpaque(me).takeUnretainedValue().onNews() }
+                let forward = name as String == kAXFocusedWindowChangedNotification
+                MainActor.assumeIsolated { Unmanaged<WindowNews>.fromOpaque(me).takeUnretainedValue().onNews(forward) }
             }
             guard AXObserverCreate(pid, hear, &made) == .success, let observer = made else { continue }
             observers[pid] = observer

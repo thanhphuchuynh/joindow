@@ -407,7 +407,18 @@ extension FitWindows {
             out.append(String(format: "%@: %.2f%%", name, (used() - a) / Date().timeIntervalSince(t) * 100))
         }
         func time(_ name: String, _ n: Int, _ f: () -> Void) { let t = Date(); for _ in 0..<n { f() }; out.append(String(format: "%@: %.2f ms", name, Date().timeIntervalSince(t) / Double(n) * 1000)) }
+        func memory(_ name: String) {
+            var i = task_vm_info_data_t(), n = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<integer_t>.size)
+            _ = withUnsafeMutablePointer(to: &i) { $0.withMemoryRebound(to: integer_t.self, capacity: Int(n)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &n) } }
+            out.append(String(format: "memory, %@: %.1f MB", name, Double(i.phys_footprint) / 1_048_576))
+        }
         only = [pid]
+        memory("at the start")
+        var asked = used()
+        let answer = await Updates.shared.test(as: "0.0.1")
+        asked = used() - asked
+        out.append(String(format: "checking for an update, %@: %.0f ms of work", answer.hasPrefix("found") ? "found" : "failed", asked * 1000))
+        memory("after checking for an update")
         var full = ClipHistory()
         for i in 0..<500 { full.add(Clip(kind: .text, text: "Line \(i) " + String(repeating: "some words to look through ", count: 40), extra: ["public.html": Data(count: 4000)], app: "com.apple.Notes", appName: "Notes", date: Date()), limit: 500) }
         time("searching 500 items", 20) { _ = full.find("line 49 words") }
@@ -428,6 +439,26 @@ extension FitWindows {
         try? await Task.sleep(for: .seconds(3))
         await measure("a group in the Dock", 6)
         end(g)
+        try? await Task.sleep(for: .seconds(1))
+        // One window of the app stays out of the group and lies over it, like a second browser window.
+        if wins.count > 2 {
+            let two = Dictionary(uniqueKeysWithValues: zip(ids, wins.prefix(2))), loose = wins[2]
+            AX.setFrame(loose.element, there(500, 300, 500, 400))
+            let h = make(two, TileGroup(frame: room, tree: JoindowCore.Layout.all(for: Array(ids.prefix(2)), in: room.size)[0].tree))
+            loose.bringForward()
+            try? await Task.sleep(for: .seconds(2.5))
+            await measure("a group under another window of its app", 6)
+            let before = used(), n = 10
+            for i in 0..<n {
+                (i % 2 == 0 ? wins[0] : loose).bringForward()
+                try? await Task.sleep(for: .seconds(1))
+            }
+            out.append(String(format: "switching between the two: %.0f ms of work each time", (used() - before) / Double(n) * 1000))
+            try? await Task.sleep(for: .seconds(2))
+            await measure("after switching", 6)
+            end(h)
+        }
+        memory("at the end")
         try? out.joined(separator: "\n").write(to: FileManager.default.temporaryDirectory.appendingPathComponent("Joindow-perf.txt"), atomically: true, encoding: .utf8)
     }
 

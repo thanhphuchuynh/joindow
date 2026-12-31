@@ -25,6 +25,14 @@ MainActor.assumeIsolated {
         }
         app.run()
     }
+    if let i = CommandLine.arguments.firstIndex(of: "--sibling-test"), i + 2 < CommandLine.arguments.count, let pid = pid_t(CommandLine.arguments[i + 1]), let other = pid_t(CommandLine.arguments[i + 2]) {
+        app.setActivationPolicy(.accessory)
+        Task { @MainActor in
+            await FitWindows(listening: false).siblingTest(pid, other, i + 3 < CommandLine.arguments.count ? CommandLine.arguments[i + 3] : nil)
+            exit(0)
+        }
+        app.run()
+    }
     if let i = CommandLine.arguments.firstIndex(of: "--real-test"), i + 1 < CommandLine.arguments.count, let pid = pid_t(CommandLine.arguments[i + 1]) {
         app.setActivationPolicy(.accessory)
         Task { @MainActor in await realTest(pid); exit(0) }
@@ -33,6 +41,10 @@ MainActor.assumeIsolated {
     if let i = CommandLine.arguments.firstIndex(of: "--edit-test"), i + 1 < CommandLine.arguments.count {
         app.setActivationPolicy(.accessory)
         Task { @MainActor in await editTest(URL(fileURLWithPath: CommandLine.arguments[i + 1])); exit(0) }
+        app.run()
+    }
+    if let i = CommandLine.arguments.firstIndex(of: "--update-test"), i + 1 < CommandLine.arguments.count {
+        Task { @MainActor in print(await Updates.shared.test(as: CommandLine.arguments[i + 1])); exit(0) }
         app.run()
     }
     if CommandLine.arguments.contains("--clip-test") {

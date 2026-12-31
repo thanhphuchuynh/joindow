@@ -148,7 +148,10 @@ private struct Tile: View {
 
 private struct GeneralSettings: View {
     @ObservedObject var model: SettingsModel
+    @ObservedObject private var updates = Updates.shared
     @AppStorage("look") private var look = Look.glass.rawValue
+    @AppStorage(Updates.setting) private var checks = true
+    private var mine: String { updates.mine?.description ?? "unknown" }
 
     var body: some View {
         Section("Look") {
@@ -169,6 +172,24 @@ private struct GeneralSettings: View {
             .frame(maxWidth: .infinity).padding(.vertical, 6)
         }
         Section { Toggle("Open at login", isOn: Binding(get: { model.login }, set: { model.openAtLogin($0) })) }
+        Section("Updates") {
+            Toggle(isOn: $checks) { Text("Check for updates"); Text("Once a day, Joindow asks GitHub for the newest version. It sends nothing about you.") }
+            LabeledContent {
+                switch updates.state {
+                case .looking: ProgressView().controlSize(.small)
+                case .found: Button("See It on GitHub…") { updates.open() }
+                default: Button("Check Now") { updates.check() }
+                }
+            } label: {
+                switch updates.state {
+                case .idle: Text("Version \(mine)")
+                case .looking: Text("Checking…")
+                case .newest: Text("Version \(mine)"); Text("You have the newest one")
+                case .found(let v): Text("Joindow \(v.description) is out"); Text("You have \(mine)")
+                case .failed: Text("Couldn’t check"); Text("GitHub didn’t answer. Try again in a while.")
+                }
+            }
+        }
         Section("Permissions") {
             Permission(title: "Accessibility", about: "Moves your windows and notices your shortcuts", allowed: model.moves, action: model.onAllow)
             Permission(title: "Screen Recording", about: "Shows pictures of your windows. You can do without it.", allowed: model.records, action: model.record)

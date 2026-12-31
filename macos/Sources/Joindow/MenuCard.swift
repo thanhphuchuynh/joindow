@@ -8,13 +8,14 @@ final class MenuModel: ObservableObject {
     @Published var groups = SavedGroups.all
     @Published var hover: String?
     let allowed = Pointer.allowed, inDock: [(title: String, open: () -> Void)]
-    var onOpen: (SavedGroup) -> Void = { _ in }, onDelete: (SavedGroup) -> Void = { _ in }, onAllow: () -> Void = {}, onMore: () -> Void = {}, onDock: (Int) -> Void = { _ in }
+    var onOpen: (SavedGroup) -> Void = { _ in }, onDelete: (SavedGroup) -> Void = { _ in }, onAllow: () -> Void = {}, onMore: () -> Void = {}, onUpdate: () -> Void = {}, onDock: (Int) -> Void = { _ in }
     init(inDock: [(title: String, open: () -> Void)]) { self.inDock = inDock }
     func delete(_ g: SavedGroup) { groups.removeAll { $0.name == g.name }; onDelete(g) }
 }
 
 struct MenuCard: View {
     @ObservedObject var model: MenuModel
+    @ObservedObject private var updates = Updates.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -27,6 +28,9 @@ struct MenuCard: View {
             }
             .padding(.leading, 6).padding(.trailing, 2).padding(.bottom, 8)
 
+            if let new = updates.found {
+                line("update", "Joindow \(new) is out", "See it", model.onUpdate).padding(.bottom, 8)
+            }
             if !model.allowed {
                 Text("Joindow needs “\(Pointer.permissionName)” to move windows and see which file you point at.").fixedSize(horizontal: false, vertical: true).foregroundStyle(.primary.opacity(0.8)).padding(.horizontal, 8)
                 Button { model.onAllow() } label: { Text("Allow in System Settings").fontWeight(.semibold).foregroundStyle(.white).frame(maxWidth: .infinity).frame(height: 36).background(Color.joindowBlue, in: Capsule()).contentShape(Capsule()) }

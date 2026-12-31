@@ -51,12 +51,17 @@ final class FitWindows {
         /// The system's number for each window. Looking windows up by number never waits for a busy app.
         var numbers: [Int: Int] = [:]
         /// A change has to look the same twice before it counts, so animations aren't mistaken for the result.
-        var seen: [Int: CGRect] = [:]
+        var seen: [Int: CGRect] = [:], seenAt = Date.distantPast
+        /// Windows that were on screen beside the whole group. When one of the group's goes away, these don't take its place.
+        var others: Set<Int> = []
         var missingSince: Date?, lastDeepLook = Date.distantPast
         /// The size to go back to after filling the screen.
         var restore: CGRect?
-        /// The front window the others were last raised for, so it's tried only once.
-        var raisedFor: Int?
+        /// The front window the others were last raised for, and how often. Some windows always stay in front,
+        /// so it's tried only a few times. `order` is what was in front of its last window, and since when.
+        var raisedFor: Int?, tries = 0, order: [Int] = [], orderedAt = Date.distantPast
+        /// The window that was chosen while the group was in the Dock.
+        var chosen: Int?
         let plate = PlatePanel()
         var settling = false, corrections = 0
         /// Its glass or a window is being dragged, so windows lagging behind don't count as changes made by hand.
@@ -77,12 +82,14 @@ final class FitWindows {
     var groups: [Group] = []
     private var nextID = 1
     let mover = Mover(), liquid = LiquidPanel(), slot = SlotPanel(), controls = ControlsPanel(), card = CardPanel()
+    /// Windows are being brought forward one by one. Until that's done, the order on screen means nothing.
+    private var ordering = 0
     private let raising = DispatchQueue(label: "joindow.raise", qos: .userInteractive)
     private let asking = DispatchQueue(label: "joindow.ask", qos: .userInitiated, attributes: .concurrent)
     /// Seconds between looks at the pointer: 0 without groups, and slower while they're all in the Dock.
     private var pace = 0.0
     /// When the pointer last moved and the windows were last looked at, and until when to look at them often.
-    private var movedAt = 0.0, checkedAt = 0.0, thoroughAt = 0.0, busyUntil = 0.0, lastPlace = CGPoint.zero, lastSeen = Windows.Snapshot()
+    private var movedAt = 0.0, checkedAt = 0.0, thoroughAt = 0.0, busyUntil = 0.0, hurryUntil = 0.0, overviewAt = 0.0, lastPlace = CGPoint.zero, lastSeen = Windows.Snapshot()
     private let news = WindowNews()
     /// Groups from last time whose windows aren't open yet, and whether what's written down has to stay as it is.
     var awaited: [OpenGroups.Group] = [], frozen = false, writing: Task<Void, Never>?
@@ -101,9 +108,9 @@ final class FitWindows {
         if listening { listen() }
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.screensChanged() } }
         NotificationCenter.default.addObserver(forName: Look.changed, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.groups.forEach { $0.plate.restyle() }; self?.controls.restyle() } }
-        news.onNews = { [weak self] in self?.stir() }
+        news.onNews = { [weak self] in self?.stir(now: $0) }
         for name in [NSWorkspace.didActivateApplicationNotification, NSWorkspace.didHideApplicationNotification, NSWorkspace.didUnhideApplicationNotification, NSWorkspace.didTerminateApplicationNotification, NSWorkspace.activeSpaceDidChangeNotification] {
-            NSWorkspace.shared.notificationCenter.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.stir() } }
+            NSWorkspace.shared.notificationCenter.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.stir(now: name == NSWorkspace.didActivateApplicationNotification) } }
         }
         controls.onAction = { [weak self] in self?.act($0) }
         controls.onStart = { [weak self] in if let self, let g = self.shownFor { self.card.dismiss(); self.startDrag(g, .move) } }
@@ -384,29 +391,59 @@ final class FitWindows {
         }
     }
 
-    /// Brings every window of the group forward, keeping their order.
-    private func raise(_ g: Group, activate: Bool = false) {
+    /// Brings every window of the group forward, keeping their order. `first` is the one to end up in front.
+    private func raise(_ g: Group, activate: Bool = false, first: Int? = nil) {
         let order = Windows.visible().map(\.number)
-        let ids = g.wins.keys.sorted { a, b in (g.numbers[a].flatMap(order.firstIndex) ?? .max) > (g.numbers[b].flatMap(order.firstIndex) ?? .max) }
+        var ids = g.wins.keys.sorted { a, b in (g.numbers[a].flatMap(order.firstIndex) ?? .max) > (g.numbers[b].flatMap(order.firstIndex) ?? .max) }
+        if let first, let at = ids.firstIndex(of: first) { ids.append(ids.remove(at: at)) }
         let elements = ids.map { g.wins[$0]!.element }, front = activate ? ids.last.flatMap { g.wins[$0] } : nil
+        let there = front.map { $0.pid == NSWorkspace.shared.frontmostApplication?.processIdentifier } ?? true
+        ordering += 1
         // A busy app can take a while to answer, and a drag has to start right away.
         raising.async {
+            // An app that comes forward brings all of its windows, also those outside the group. So do that first.
+            if !there { front?.bringForward() }
             for e in elements { AXUIElementPerformAction(e, kAXRaiseAction as CFString) }
-            front?.bringForward()
+            if let front { AXUIElementSetAttributeValue(front.element, kAXMainAttribute as CFString, kCFBooleanTrue) }
             Task { @MainActor [weak self] in
                 try? await Task.sleep(for: .milliseconds(60))
-                if let self, !g.asleep, self.alive(g) { self.tuck(g) }
+                self?.ordering -= 1
+                if let self, !g.asleep, self.alive(g) { self.tuck(g); self.stir(now: true) }
             }
         }
     }
 
-    /// A window of the group came to the front. If something still covers the others, bring them along.
-    private func gather(_ g: Group, _ screen: [Windows.Visible]) {
-        let mine = Set(g.numbers.values)
-        guard let front = screen.first?.number, mine.contains(front) else { g.raisedFor = nil; return }
-        guard g.raisedFor != front, let back = screen.lastIndex(where: { mine.contains($0.number) }) else { return }
-        g.raisedFor = front
-        if screen[..<back].contains(where: { !mine.contains($0.number) && $0.frame.intersects(g.tiles.frame) }) { raise(g) }
+    /// The group is one window to you, so nothing belongs between its windows. That happens when only one of them comes
+    /// forward, or when you switch to an app that has other windows too: macOS brings all of those, but not the rest of the group.
+    /// True when there's nothing left to do.
+    private func gather(_ g: Group, _ screen: [Windows.Visible]) -> Bool {
+        guard ordering == 0 else { return false }
+        let mine = Set(g.numbers.values), places = screen.indices.filter { mine.contains(screen[$0].number) }
+        guard let top = places.first, let bottom = places.last else { return true }
+        let covers = { (v: Windows.Visible) in !mine.contains(v.number) && v.frame.intersects(g.tiles.frame) }
+        guard let gap = screen[top..<bottom].firstIndex(where: covers) else { g.raisedFor = nil; g.tries = 0; g.order = []; return true }
+        let front = screen[0].number, order = screen[...bottom].map(\.number)
+        if g.raisedFor != front { g.raisedFor = front; g.tries = 0 }
+        guard g.tries < 4 else { return true }
+        // macOS brings an app's windows forward one by one, so wait until the order stays the same for a moment.
+        if g.order != order { g.order = order; g.orderedAt = Date(); stir(soon: true); return false }
+        guard Date().timeIntervalSince(g.orderedAt) > 0.045 * Double(g.tries + 1) else { stir(soon: true); return false }
+        g.tries += 1
+        g.order = []
+        ordering += 1
+        // Bring up the ones that were left behind, then whatever was in front again, so what you chose stays there.
+        let behind = places.filter { $0 > gap }.reversed().compactMap { at in g.wins.first { g.numbers[$0.key] == screen[at].number }?.value.element }
+        let ahead = Array(screen[..<top].filter(covers).reversed()), first = top == 0 ? g.wins.first { g.numbers[$0.key] == front }?.value.element : nil
+        raising.async {
+            let above = ahead.compactMap { Windows.match($0)?.element }
+            for e in behind + above + (first.map { [$0] } ?? []) { AXUIElementPerformAction(e, kAXRaiseAction as CFString) }
+            Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .milliseconds(60))
+                self?.ordering -= 1
+                if let self, !g.asleep, self.alive(g) { self.tuck(g); self.stir(now: true) }
+            }
+        }
+        return false
     }
 
     // MARK: Controls
@@ -420,6 +457,7 @@ final class FitWindows {
     func pointed() {
         guard dragging == nil, !pressed, !groups.isEmpty, Date().timeIntervalSince(lastPoint) > 0.04 else { return }
         lastPoint = Date()
+        guard overviewAt == 0 else { return }
         let p = pointer()
         if let g = shownFor {
             let bar = Screen.flip(controls.frame), top = min(bar.minY, strip(g).minY)
@@ -576,7 +614,8 @@ final class FitWindows {
 
     /// Brings a window forward, with its group if that's in the Dock.
     func bring(_ win: Win) {
-        if let (g, _) = find(win), g.asleep { g.tile?.open() } else { raising.async { win.bringForward() } }
+        guard let (g, id) = find(win) else { return raising.async { win.bringForward() } }
+        if g.asleep { g.chosen = id; g.tile?.open() } else { raise(g, activate: true, first: id) }
     }
 
     /// Puts the whole group in the Dock as one item.
@@ -646,7 +685,8 @@ final class FitWindows {
             Stash.remove(Array(g.wins.values))
             g.asleep = false
             startTimer()
-            if alive(g) { raise(g, activate: true) }
+            if alive(g) { raise(g, activate: true, first: g.chosen) }
+            g.chosen = nil
             try? await Task.sleep(for: .milliseconds(180))
             tile.remove()
             g.settling = false
@@ -664,25 +704,29 @@ final class FitWindows {
             guard Date().timeIntervalSince(g.lastDeepLook) > 4 else { return }
         }
         g.lastDeepLook = Date()
-        let (gone, focused) = await ask { () -> ([Int], Bool) in
+        let (gone, focused) = await ask { () -> ([Int], Int?) in
             let gone = wins.filter { Self.closed($0.value) }.map(\.key)
-            guard let front, wins.values.contains(where: { $0.pid == front }), let e = AX.value(AXUIElementCreateApplication(front), kAXFocusedWindowAttribute) else { return (gone, false) }
-            return (gone, wins.values.contains { CFEqual($0.element, e) })
+            guard let front, wins.values.contains(where: { $0.pid == front }), let e = AX.value(AXUIElementCreateApplication(front), kAXFocusedWindowAttribute) else { return (gone, nil) }
+            return (gone, wins.first { CFEqual($0.value.element, e) }?.key)
         }
         guard g.asleep, alive(g), g.tile?.isMinimised == true else { return }
         for id in gone { takeOut(id, from: g) }
         guard gone.isEmpty else { return }
-        if !focused { g.left = true } else if g.left { g.tile?.open() }
+        if focused == nil { g.left = true } else if g.left { g.chosen = focused; g.tile?.open() }
     }
 
     // MARK: Following what the user does
 
     /// Something may have changed, so look closely for a moment. Without this, once a second is enough:
     /// the apps themselves say when their windows move.
-    func stir() {
+    /// `now` looks right away, and `soon` a moment later.
+    func stir(now: Bool = false, soon: Bool = false) {
         guard !groups.isEmpty else { return }
-        busyUntil = ProcessInfo.processInfo.systemUptime + 1.2
+        let time = ProcessInfo.processInfo.systemUptime
+        busyUntil = time + 1.2
+        if now || soon { hurryUntil = time + 0.35 }
         startTimer()
+        if now, time - checkedAt > 0.03 { check(time) }
     }
 
     func startTimer() {
@@ -699,7 +743,7 @@ final class FitWindows {
         let now = ProcessInfo.processInfo.systemUptime, p = pointer()
         if p != lastPlace { lastPlace = p; movedAt = now }
         if pace < 0.2, shownFor != nil || listening && movedAt == now { pointed() }
-        if now - checkedAt > (pace > 0.2 || now < busyUntil ? 0.17 : 0.95) { check(now) } else { startTimer() }
+        if now - checkedAt > (now < hurryUntil ? 0.04 : pace > 0.2 || now < busyUntil ? 0.17 : 0.95) { check(now) } else { startTimer() }
     }
 
     private func check(_ time: Double) {
@@ -707,6 +751,10 @@ final class FitWindows {
         startTimer()   // a group may have left the Dock since
         guard !pressed, Date() >= pausedUntil else { return }
         let now = pace > 0.2 ? Windows.Snapshot() : Windows.snapshot(), screen = visible(now), thorough = time - thoroughAt > 1.9
+        // Nothing has really moved while Mission Control is open, nor for a moment after, while the windows slide back.
+        if now.overview { if overviewAt == 0 { hideControls() }; overviewAt = time; return }
+        guard time - overviewAt > 0.4 else { return }
+        overviewAt = 0
         if now != lastSeen { lastSeen = now; stir() }
         if thorough { thoroughAt = time }
         for g in groups where !g.looking && idle(g) && (g.asleep || g.calm != now || thorough) {
@@ -721,8 +769,9 @@ final class FitWindows {
         let now = Dictionary(screen.map { ($0.number, $0.frame) }, uniquingKeysWith: { a, _ in a })
         await identify(g, screen)
         guard idle(g), !g.asleep, await !missing(g, screen, now), idle(g), !g.asleep, await !changed(g, now), idle(g), !g.asleep else { return }
-        gather(g, screen)
-        g.calm = tuck(g, all) ? all : nil
+        g.others = Set(screen.map(\.number)).subtracting(g.numbers.values)
+        let done = gather(g, screen)
+        g.calm = tuck(g, all) && done ? all : nil
     }
 
     nonisolated private static func closed(_ w: Win) -> Bool { w.app?.isTerminated ?? true || AX.gone(w.element) }
@@ -748,7 +797,7 @@ final class FitWindows {
             }
             // Each tab is a window of its own. If another now sits in the same place, that's the one to keep.
             if let old = g.actual[id], let next = state.siblings.first(where: { !$0.minimized && Windows.close($0.frame, old) && find($0) == nil }),
-               let v = screen.first(where: { $0.pid == w.pid && Windows.close($0.frame, next.frame) && !g.numbers.values.contains($0.number) }) {
+               let v = screen.first(where: { $0.pid == w.pid && Windows.close($0.frame, next.frame) && !g.numbers.values.contains($0.number) && !g.others.contains($0.number) }) {
                 g.wins[id] = next
                 g.numbers[id] = v.number
                 writeSoon()
@@ -766,10 +815,13 @@ final class FitWindows {
     private func changed(_ g: Group, _ now: [Int: CGRect]) async -> Bool {
         for (id, w) in g.wins {
             guard let new = g.numbers[id].flatMap({ now[$0] }), let old = g.actual[id], !Windows.close(new, old) else { continue }
-            guard g.seen[id] == new else { g.seen[id] = new; return true }
+            guard g.seen[id] == new else { g.seen[id] = new; g.seenAt = Date(); return true }
+            guard Date().timeIntervalSince(g.seenAt) > 0.12 else { return true }
             g.seen[id] = nil
-            let full = await ask { AX.value(w.element, "AXFullScreen") as? Bool == true }
+            let (full, real) = await ask { (AX.value(w.element, "AXFullScreen") as? Bool == true, AX.frame(w.element)) }
             guard idle(g), !g.asleep, g.wins[id] != nil else { return true }
+            // The app itself knows nothing of it, so macOS only draws the window elsewhere for now.
+            if !full, let real, Windows.close(real, old) { return true }
             if full { takeOut(id, from: g); return true }
             let x = (abs(new.minX - old.minX) > 4, abs(new.maxX - old.maxX) > 4), y = (abs(new.minY - old.minY) > 4, abs(new.maxY - old.maxY) > 4)
             let whole = Screen.area(at: CGPoint(x: new.midX, y: new.midY))
@@ -831,10 +883,12 @@ final class FitWindows {
         switch e.type {
         case .leftMouseDown:
             stopDragging()
-            let p = pointer()
-            if let top = visible().first(where: { $0.frame.contains(p) }) { begin(top) }
+            let p = pointer(), now = Windows.snapshot()
+            if !now.overview, let top = visible(now).first(where: { $0.frame.contains(p) }) { begin(top) }
         case .leftMouseUp:
             stir()
+            // Dropped in Mission Control, perhaps on another desktop. What came of it shows once that closes.
+            if dragging != nil, Windows.snapshot().overview { return stopDragging() }
             // A quick flick can end before the window was seen moving.
             if let d = dragging, d.group != nil || d.moved || shift { follow(visible(), shift: shift) }
             release()
@@ -846,15 +900,18 @@ final class FitWindows {
             // Without Shift, a window that isn't in a group can go anywhere it likes.
             if d.group == nil, !shift, !d.taken, meeting == nil, !shifted { return }
             lastLook = Date()
-            follow(visible(), shift: shift)
+            let now = Windows.snapshot()
+            if now.overview { return }
+            follow(visible(now), shift: shift)
             // The window arrives a moment after the pointer, so look a few more times once it stops.
             var looks = 0
             trailing?.invalidate()
             trailing = .scheduledTimer(withTimeInterval: 0.03, repeats: true) { [weak self] t in
                 MainActor.assumeIsolated {
                     looks += 1
-                    guard let self, self.dragging != nil, looks < 7 else { return t.invalidate() }
-                    self.follow(self.visible(), shift: self.shifted)
+                    let now = Windows.snapshot()
+                    guard let self, self.dragging != nil, looks < 7, !now.overview else { return t.invalidate() }
+                    self.follow(self.visible(now), shift: self.shifted)
                 }
             }
         }
@@ -870,7 +927,7 @@ final class FitWindows {
     }
 
     func follow(_ all: [Windows.Visible], shift: Bool = false) {
-        guard var d = dragging else { return }
+        guard var d = dragging, overviewAt == 0 else { return }
         shifted = shift
         guard let top = all.first(where: { $0.number == d.number }) else { return stopDragging() }
         if !d.moved {

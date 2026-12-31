@@ -18,7 +18,7 @@ final class PlatePanel: FloatingPanel {
     override init() {
         super.init()
         level = .normal
-        collectionBehavior = [.ignoresCycle]
+        collectionBehavior = [.transient, .ignoresCycle]   // Mission Control shows only real windows
         // The system's shadow, because one drawn inside the window would catch clicks meant for whatever is under it.
         hasShadow = true
         ignoresMouseEvents = true
@@ -63,7 +63,7 @@ private final class GripPanel: FloatingPanel {
     override init() {
         super.init()
         level = .normal
-        collectionBehavior = [.ignoresCycle]
+        collectionBehavior = [.transient, .ignoresCycle]
         contentView = view
     }
 }

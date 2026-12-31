@@ -380,6 +380,16 @@ await check("shortcuts that would get in the way are refused") {
 await check("titles and colours") {
     clip("\n\n  Hello there \nmore").title == "Hello there" && clip("/a/b.png\n/c/d.pdf", app: "Finder", .files).title == "b.png and 1 more" && clip("#E5447C").colour.map { abs($0.0 - 229.0 / 255) < 0.001 } == true && clip("#hello!").colour == nil
 }
+await check("newer versions are noticed") {
+    func v(_ s: String) -> Version { Version(s)! }
+    return v("0.2.10") > v("0.2.9") && v("v1.0") > v("0.9.9") && v("0.2") == v("0.2.0") && v("v0.2.1").description == "0.2.1" && !(v("0.2.1") > v("0.2.1"))
+        && ["", "v", "1..2", "1.2-beta", "1.2.3.4.5", "../x", "1.٣", "-1.0", "1.2/../..", "999999999"].allSatisfy { Version($0) == nil }
+}
+await check("GitHub's answer is read with care") {
+    func read(_ s: String) -> String? { Release.version(in: Data(s.utf8))?.description }
+    return read(#"{"tag_name":"v0.3.0","draft":false,"prerelease":false,"html_url":"https://elsewhere.example"}"#) == "0.3.0" && Release.page(Version("0.3")!).host == "github.com"
+        && [#"{"tag_name":"v0.3.0","prerelease":true}"#, #"{"tag_name":"v0.3.0/../evil"}"#, #"{"message":"rate limit"}"#, "<html>", ""].allSatisfy { read($0) == nil }
+}
 try? FileManager.default.removeItem(at: folder)
 print(failures == 0 ? "All checks passed" : "\(failures) failed")
 exit(failures == 0 ? 0 : 1)

@@ -71,6 +71,8 @@ enum Windows {
         var windows: [Visible] = []
         /// Every ordinary window's number, including Joindow's.
         var order: [Int] = []
+        /// Mission Control, all windows of an app or the desktop is showing. Until it's gone, windows only look moved, smaller or missing.
+        var overview = false
     }
 
     /// Needs no extra permission.
@@ -78,7 +80,11 @@ enum Windows {
         let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
         let me = getpid()
         var out = Snapshot()
-        for w in list where w[kCGWindowLayer as String] as? Int == 0 {
+        for w in list {
+            let layer = w[kCGWindowLayer as String] as? Int
+            // macOS lays a sheet of its own over the screen for these. The Dock did it until macOS had a window manager.
+            if layer == 18 || layer == 19, let owner = w[kCGWindowOwnerName as String] as? String, owner == "WindowManager" || owner == "Dock" { out.overview = true }
+            guard layer == 0 else { continue }
             guard let number = w[kCGWindowNumber as String] as? Int else { continue }
             out.order.append(number)
             guard let pid = w[kCGWindowOwnerPID as String] as? pid_t, pid != me, (w[kCGWindowAlpha as String] as? Double ?? 1) > 0,

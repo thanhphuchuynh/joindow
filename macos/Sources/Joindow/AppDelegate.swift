@@ -25,6 +25,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             // Its windows take a moment to open.
             for wait in [1.5, 5.0] { DispatchQueue.main.asyncAfter(deadline: .now() + wait) { Stash.rescue(bundle) } }
         }
+        Updates.shared.start()
         if Pointer.allowed { start() } else {
             Pointer.askForPermission()
             waitForPermission()
@@ -96,6 +97,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// For development: `--menu-test` starts Joindow as usual, opens this card, and saves a picture of it.
     func menuTest() async {
         try? await Task.sleep(for: .seconds(2.5))
+        Updates.shared.state = .found(Version("9.9.9")!)   // to see how it looks
         let folder = FileManager.default.temporaryDirectory, before = CGEventSource.counterForEventType(.combinedSessionState, eventType: .leftMouseDown)
         clicked()
         try? await Task.sleep(for: .seconds(0.9))
@@ -152,6 +154,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         model.onDock = { [weak self, weak model] i in self?.card.dismiss(); model?.inDock[i].open() }
         model.onAllow = { [weak self] in self?.card.dismiss(); self?.openPermission() }
+        model.onUpdate = { [weak self] in self?.card.dismiss(); Updates.shared.open() }
         model.onMore = { [weak self] in self?.settings(.general) }
         card.show(MenuCard(model: model), near: window.convertToScreen(button.convert(button.bounds, to: nil)), side: .below, key: true)
         card.makeFirstResponder(nil)   // no ring around a button until Tab is pressed
@@ -165,6 +168,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if !Pointer.allowed { add("Allow Joindow in System Settings…", #selector(openPermission), to: menu); menu.addItem(.separator()) }
         add("Edit a File…", #selector(chooseFile), to: menu)
         add("Settings…", #selector(openSettings), to: menu)
+        add(Updates.shared.found.map { "Get Joindow \($0)…" } ?? "Check for Updates…", #selector(update), to: menu)
         menu.addItem(.separator())
         menu.addItem(withTitle: "Quit Joindow", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
@@ -191,6 +195,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func openSettings() { settings(.general) }
+    @objc private func update() {
+        if Updates.shared.found != nil { return Updates.shared.open() }
+        settings(.general)
+        Updates.shared.check()
+    }
     private func settings(_ page: SettingsModel.Page) {
         card.dismiss()
         clipboard?.panel.dismiss()
@@ -206,6 +215,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         file.addItem(withTitle: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
         let main = NSMenu(title: "Joindow")
         add("Settings…", #selector(openSettings), to: main).keyEquivalent = ","
+        add("Check for Updates…", #selector(update), to: main)
         main.addItem(withTitle: "Quit Joindow", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         for m in [main, file, edit] { all.addItem(withTitle: m.title, action: nil, keyEquivalent: "").submenu = m }
         return all

@@ -188,10 +188,10 @@ enum Toast {
     static func hush() { hide?.cancel(); panel.orderOut(nil) }
 
     /// `above` is a card the message belongs to, counted from the bottom left.
-    static func show(_ message: String, icon: NSImage? = nil, above card: CGRect? = nil, undo: (() -> Void)? = nil) {
+    static func show(_ message: String, icon: NSImage? = nil, above card: CGRect? = nil, button: String = "Undo", undo: (() -> Void)? = nil) {
         hide?.cancel()
         let state = State(), look = Look.current
-        let view = ToastView(state: state, message: message, icon: icon, look: look) { undo?(); if undo != nil { state.open = false } }
+        let view = ToastView(state: state, message: message, button: button, icon: icon, look: look) { undo?(); if undo != nil { state.open = false } }
         panel.appearance = look.appearance
         panel.ignoresMouseEvents = undo == nil
         panel.contentView = FirstClickView(rootView: view.environment(\.canUndo, undo != nil))
@@ -214,14 +214,14 @@ enum Toast {
 
     fileprivate struct ToastView: View {
         @ObservedObject var state: State
-        let message: String, icon: NSImage?, look: Look, action: () -> Void
+        let message: String, button: String, icon: NSImage?, look: Look, action: () -> Void
         @Environment(\.canUndo) private var canUndo
         var body: some View {
             HStack(spacing: 10) {
                 if let icon { Image(nsImage: icon).resizable().scaledToFit().frame(width: 26, height: 26).clipShape(RoundedRectangle(cornerRadius: 6)) }
                 Text(message).fontWeight(.medium).lineLimit(1).truncationMode(.middle).frame(maxWidth: 400).fixedSize()
                 if canUndo {
-                    Button(action: action) { Text("Undo").fontWeight(.semibold).padding(.horizontal, 12).padding(.vertical, 5).background(.primary.opacity(0.12), in: Capsule()).contentShape(Capsule()) }.buttonStyle(.plain)
+                    Button(action: action) { Text(button).fontWeight(.semibold).padding(.horizontal, 12).padding(.vertical, 5).background(.primary.opacity(0.12), in: Capsule()).contentShape(Capsule()) }.buttonStyle(.plain)
                         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).midX } action: { Toast.undoX = $0 }
                 }
             }
