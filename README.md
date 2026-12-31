@@ -67,7 +67,8 @@ Tests use the second screen when there is one.
 - `macos/Sources/JoindowCore`: layouts, clipboard history and file edits, no UI
 - `macos/Sources/Joindow`: the menu bar app
 - `macos/Sources/JoindowCheck`: checks for all of that, using generated files
-- `mockup/`: clickable HTML design of the app. Open `mockup/index.html`. Earlier versions are in `mockup/old/`
+- `docs/`: the website. `docs/demo/` is a small copy of the app that runs in the browser. To see it, run `python3 -m http.server -d docs` and open http://localhost:8000
+- `mockup/old/`: earlier designs of the app
 
 ## Good to know
 
