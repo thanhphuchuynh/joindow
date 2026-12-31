@@ -7,136 +7,96 @@
 <meta name="description" content="Hold Shift and drag a Mac window beside another. They become one large window that moves, resizes and minimises together. Free and open source.">
 <meta property="og:title" content="Joindow">
 <meta property="og:description" content="Make two Mac windows one. Free and open source.">
-<meta name="theme-color" content="#2a50e2">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
+<header class="row top" id="top">
+  <h1 class="sr">Joindow: make two windows one</h1>
+  <div class="pane coral" style="--f:.8"><div class="bar"><a class="logo" href="#top"><img src="icon.svg" width="38" height="38" alt="">Joindow</a></div><div class="fit" aria-hidden="true"><span>Make</span><span>two</span></div></div>
+  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize the two halves"></div>
+  <div class="pane cobalt" style="--f:1.35"><nav class="bar" aria-label="Page"><a class="opt" href="#watch">Watch</a><a class="opt" href="#groups">Groups</a><a class="opt" href="#twice">Clipboard and edits</a><a class="opt" href="#questions">Questions</a><a class="right" href="https://github.com/thanhphuchuynh/joindow">GitHub</a><a href="#get">Download</a></nav><div class="fit" aria-hidden="true"><span>windows</span><span>one.</span></div></div>
+</header>
 
-<div class="sky">
-  <header class="top wrap">
-    <a class="brand" href="#main"><img src="icon.svg" alt="" width="40" height="40">Joindow</a>
-    <nav aria-label="Page">
-      <a href="#try" class="wide">Try it</a>
-      <a href="#group" class="wide">Groups</a>
-      <a href="#twice" class="wide">Clipboard and edits</a>
-      <a href="#questions" class="wide">Questions</a>
-      <a href="https://github.com/thanhphuchuynh/joindow">GitHub</a>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="hero wrap">
-      <!-- "Join" and "window" share two letters. Joined, they spell the name. -->
-      <div class="stage" id="stage" aria-hidden="true">
-        <svg id="glass"><defs><filter id="edge" x="-5%" y="-5%" width="110%" height="110%"><feUnfoldology in="SourceAlpha" operator="erode" radius="1.4" result="e"/><feComposite in="SourceGraphic" in2="e" operator="out"/></filter></defs>
-          <g fill="#fff" opacity=".3"><rect/><rect/><path/></g><g fill="#fff" opacity=".85" filter="url(#edge)"><rect/><rect/><path/></g></svg>
-        <div class="pane" id="left"><i class="lights"></i><b><span>Join</span></b></div>
-        <div class="pane" id="right"><i class="lights"></i><b><span class="shared">win</span><span>dow</span></b></div>
-      </div>
-      <div class="cue"><span id="hold">Hold</span><kbd class="cap" id="cap">⇧</kbd><span id="say">and drag one to take it out</span><button id="toggle" type="button">Pull them apart</button></div>
-
-      <div class="pitch">
-        <h1>Make two windows&nbsp;one.</h1>
-        <div>
-          <p>Hold <kbd>⇧</kbd> and drag a Mac window beside another. Glass connects them, and from then on they move, resize and minimise together.</p>
-          <p class="go"><a class="btn solid" href="#get">Get Joindow</a><a class="btn wide" href="#try">Try it here</a></p>
-          <p class="fine">Free and open source. For macOS 14 or later.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="try wrap" id="try">
-      <div class="head">
-        <h2>Try it on <span class="big-only">this desktop</span><span class="small-only">a computer</span></h2>
-        <p class="big-only">It’s a small copy of Joindow that runs on this page. Nothing on it is real, so move everything.</p>
-        <p class="small-only">There, this page has a small desktop where you can join windows with a mouse and the <kbd>⇧</kbd> key. Until then, drag the two windows above.</p>
-      </div>
-      <div class="plate big-only"><iframe id="demo" src="demo/index.html" title="A desktop with Joindow to try" loading="lazy"></iframe></div>
-    </section>
-  </main>
+<main id="main">
+<div class="row">
+  <div class="pane mint pitch" style="--f:1.35"><p class="say">Hold <kbd>⇧</kbd> and drag a Mac window beside another. They join, and from then on they move, resize and minimise together.</p></div>
+  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize the introduction"></div>
+  <div class="pane mist pitch"><div class="btns"><a class="btn" href="#get">Download</a><a class="btn b big-only" href="#try">Try it here</a></div><p class="fine">Free and open source. Apple silicon, macOS 14 or later.</p></div>
 </div>
 
-<section class="group" id="group">
-  <div class="wrap cols">
-    <div class="side"><h2>What a group can do</h2><p>Any app’s windows can join, as long as they can change size.</p></div>
-    <ul class="can">
-      <li><h3>Join</h3><p>Hold <kbd>⇧</kbd> and drag a window beside another. A normal drag never joins, so it can’t happen by accident.</p><button data-go="join">Show me</button></li>
-      <li><h3>Move and resize</h3><p>Drag any title bar and the whole group follows. Pull a gap to give one window more room.</p><button data-go="control">Show me</button></li>
-      <li><h3>Swap or take out</h3><p>Hold <kbd>⇧</kbd> and drop a window on another to swap them. Drag it outside and it’s on its own again.</p><button data-go="swap">Show me</button></li>
-      <li><h3>Change the layout</h3><p>Point at the top of a group and pick a picture: columns, a grid, one large and more.</p><button data-go="layout">Show me</button></li>
-      <li><h3>Save for later</h3><p>Give a group a name. Opening it again starts its apps and puts every window in its place.</p><button data-go="save">Show me</button></li>
-      <li><h3>Take one place in the Dock</h3><p>A minimised group is a single item. Click it and all its windows are back.</p><button data-go="control">Show me</button></li>
-      <li><h3>Show what’s open</h3><p>Hold <kbd>⇧</kbd> and point at an app in the Dock to see its windows, in a group or not.</p><button data-go="dock">Show me</button></li>
-      <li><h3>Survive a restart</h3><p>Turn on Open at login, and your groups join again once their windows are open.</p></li>
-    </ul>
-  </div>
-</section>
+<div class="row" id="watch">
+  <div class="pane film" style="--f:2.7"><video id="film" src="trip.mp4" poster="trip.jpg" width="1280" height="844" preload="none" muted playsinline controls aria-label="Joindow in use on a Mac"></video></div>
+  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize the video"></div>
+  <section class="pane pink stories"><h2>On a real Mac</h2>
+    <div role="group" aria-label="Choose a video"><button type="button" data-film="trip" aria-pressed="true">Plan a trip<small>A guide, notes and a ticket</small></button><button type="button" data-film="demo/report" aria-pressed="false">Write a report<small>An article, notes and a chart</small></button><button type="button" data-film="fonts/website" aria-pressed="false">Build a website<small>Code, the page and its pictures</small></button></div>
+    <p class="fine foot">Filmed with the real app, a little faster than life. The pages and files are made up. No sound.</p></section>
+</div>
 
-<section class="twice" id="twice">
-  <div class="wrap">
-    <div class="press">
-      <h2>Press <kbd class="cap" aria-label="Shift">⇧</kbd> twice</h2>
-      <div><p>On a photo, video or PDF in Finder, it edits the file. Anywhere else, it shows what you copied.</p>
-        <p class="shows big-only"><button data-go="edit">Show me an edit</button><button data-go="clip">Show me the clipboard</button></p></div>
-    </div>
-    <div class="bento" id="bento">
-      <div class="pane list"><i class="lights"></i><h3>Clipboard</h3>
-        <ul class="clips">
-          <li><s style="background:#f7b500"></s>12 River Street, Old Town<small>Pinned</small></li>
-          <li class="on"><s style="background:#3a3fd8"></s>See you at 9:30 by the station<small>Mail, 2 min ago</small></li>
-          <li><s style="background:#1265e8"></s>oldtown.example/night-market<small>Browser, 8 min ago</small></li>
-          <li><s style="background:#e5447c"></s>#E5447C<small>Browser, 25 min ago</small></li>
-          <li><s style="background:#3a9bf0"></s>Harbour.jpg<small>Finder, 1 hour ago</small></li>
-        </ul>
-      </div>
-      <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Clipboard"></div>
-      <div class="pane list"><i class="lights"></i><h3>Photos</h3><ul><li>Convert</li><li>Shrink</li><li>Resize</li><li>Crop</li><li>Remove background</li><li>Hide details</li><li>Copy text</li><li>Make a PDF</li></ul></div>
-      <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Photos"></div>
-      <div class="pane list"><i class="lights"></i><h3>Videos</h3><ul><li>Trim</li><li>Compress</li><li>Make a GIF</li><li>Change speed</li><li>Convert</li><li>Save a picture</li><li>Just the sound</li><li>Remove sound</li></ul></div>
-      <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Videos"></div>
-      <div class="pane list"><i class="lights"></i><h3>PDFs</h3><ul><li>Combine</li><li>Shrink</li><li>Pick pages</li><li>Split</li><li>Rotate</li><li>Copy text</li><li>Make pictures</li><li>Add password</li></ul></div>
-    </div>
-    <div class="after"><p>Every edit saves a new copy next to the original. Undo moves that copy to the Trash.</p><p>Anything a password manager marks as secret is never kept, and you can leave out any app you like.</p><p class="big-only">This is a group too. Pull a gap.</p></div>
-  </div>
-</section>
+<div class="row" id="try">
+  <div class="pane pic" id="plate"><img src="demo/reach.jpg" width="2560" height="1520" alt="Glass reaching from two joined windows to a Music window beside them" decoding="async"><button class="btn big-only" id="start" type="button">Try it on this desktop</button></div>
+</div>
+<p class="under small-only">On a computer with a mouse, you can try Joindow on this desktop.</p>
 
-<section class="questions" id="questions">
-  <div class="wrap cols">
-    <div class="side"><h2>Questions</h2></div>
+<div class="row" id="groups">
+  <section class="pane sky do"><h2>Pick a layout</h2><p>Point at the top of a group: columns, rows, one large and more.</p><button class="show big-only" data-go="layout" type="button">Show me</button><div class="art lay" aria-hidden="true"><i></i><i class="w"></i><i class="c"></i></div></section>
+  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Pick a layout"></div>
+  <section class="pane pink do"><h2>Swap or take out</h2><p>Hold <kbd>⇧</kbd> and drop a window on another to swap. Drag it outside and it’s on its own.</p><button class="show big-only" data-go="swap" type="button">Show me</button><div class="art sw" aria-hidden="true"><i></i><i class="c"></i><i class="w"></i></div></section>
+  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Swap or take out"></div>
+  <section class="pane mist do"><h2>One Dock item</h2><p>Minimise a group and it takes one place in the Dock. Click it and every window is back.</p><button class="show big-only" data-go="control" type="button">Show me</button><div class="art dk" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section>
+</div>
+<div class="row">
+  <section class="pane mint note"><h2>Save it</h2><p>Give a group a name. Opening it starts its apps and puts every window in its place.</p><button class="show big-only" data-go="save" type="button">Show me</button></section>
+  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Save it"></div>
+  <section class="pane coral note"><h2>See what’s open</h2><p>Hold <kbd>⇧</kbd> and point at an app in the Dock to see its windows.</p><button class="show big-only" data-go="dock" type="button">Show me</button></section>
+  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize See what’s open"></div>
+  <section class="pane sky note"><h2>Get it back</h2><p>Quit Joindow and open it again, and your groups join up by themselves.</p></section>
+</div>
+
+<div class="row" id="twice">
+  <section class="pane ink twice" style="--f:1.25"><h2 class="huge">Press <kbd class="key" aria-label="Shift">⇧</kbd><br>twice</h2><div><p class="say">On a photo, video or PDF in Finder, it edits the file. Anywhere else, it shows what you copied.</p><p class="big-only shows"><button class="show" data-go="edit" type="button">Show me an edit</button><button class="show" data-go="clip" type="button">Show me the clipboard</button></p></div></section>
+  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Press Shift twice"></div>
+  <section class="pane mist"><h2>Clipboard</h2>
+    <ul class="clips"><li><s style="background:#f7b500"></s>12 River Street, Old Town<small>Pinned</small></li><li class="on"><s style="background:#74efc6"></s>See you at 9:30 by the station<small>Mail, 2 min ago</small></li><li><s style="background:#2343ff"></s>oldtown.example/night-market<small>Browser, 8 min ago</small></li><li><s style="background:#e5447c"></s>#E5447C<small>Browser, 25 min ago</small></li></ul>
+    <p class="fine">Anything a password manager marks as secret is never kept, and you can leave out any app you like.</p></section>
+</div>
+<div class="row">
+  <section class="pane sky"><h2>Photos</h2><ul class="list"><li>Convert</li><li>Shrink</li><li>Resize</li><li>Crop</li><li>Remove background</li><li>Hide details</li><li>Copy text</li><li>Make a PDF</li></ul></section>
+  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Photos"></div>
+  <section class="pane coral"><h2>Videos</h2><ul class="list"><li>Trim</li><li>Compress</li><li>Make a GIF</li><li>Change speed</li><li>Convert</li><li>Save a picture</li><li>Just the sound</li><li>Remove sound</li></ul></section>
+  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Videos"></div>
+  <section class="pane mint"><h2>PDFs</h2><ul class="list"><li>Combine</li><li>Shrink</li><li>Pick pages</li><li>Split</li><li>Rotate</li><li>Copy text</li><li>Make pictures</li><li>Add password</li></ul></section>
+</div>
+<p class="under">Every edit saves a new copy next to the original. Undo moves that copy to the Trash.</p>
+
+<div class="row" id="questions">
+  <section class="pane pink last"><h2 class="huge">Nothing leaves your Mac</h2><p class="say foot">Joindow has no network code at all, and anyone can read the code to check.</p></section>
+  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Nothing leaves your Mac"></div>
+  <section class="pane mist" style="--f:1.2"><h2>Questions</h2>
     <dl>
-      <div><dt>Does anything leave my Mac?</dt><dd>No. Joindow has no network code at all. What you copy, edit and join stays on your Mac.</dd></div>
       <div><dt>What does it ask macOS for?</dt><dd>Accessibility, so it can move windows and notice the <kbd>⇧</kbd> key. Screen Recording is optional and only adds pictures of your windows.</dd></div>
       <div><dt>Will it slow my Mac down?</dt><dd>On the Mac it was made on, it uses 19 MB of memory. With a group on screen and nothing moving, it takes 0.24% of one processor core.</dd></div>
-      <div><dt>Can I change the keys?</dt><dd>Yes, all of them, including the one you hold to join. You can also add keys to minimise a group or change its layout.</dd></div>
-      <div><dt>Is it finished?</dt><dd>It works, but it’s new and has only been used on one Mac so far. If something goes wrong on yours, please report it on GitHub.</dd></div>
+      <div><dt>Can I change the keys?</dt><dd>Yes, all of them, including the one you hold to join.</dd></div>
+      <div><dt>Is it finished?</dt><dd>It works, but it’s new. If something goes wrong, please report it on GitHub.</dd></div>
       <div><dt>What about Windows and Linux?</dt><dd>Both are planned. The Mac app comes first.</dd></div>
-    </dl>
-  </div>
-</section>
+    </dl></section>
+</div>
 
-<section class="get" id="get">
-  <div class="wrap install">
-    <img src="icon.svg" width="96" height="96" alt="">
-    <h2>Get Joindow</h2>
-    <p>Version 0.2.0 · Apple silicon · macOS 14 or later</p>
-    <p class="go"><a class="btn solid" href="https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.0/Joindow.dmg">Download for macOS</a><a class="btn" href="https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.0">Release notes</a></p>
-    <p class="signing">This build is ad hoc signed and hasn’t been notarized by Apple. macOS may block it from opening.</p>
-    <details class="term">
-      <summary>Build from source</summary>
-      <p>In Terminal, run <code>xcode-select --install</code> if you need Apple’s Command Line Tools. Then paste these commands:</p>
-      <div class="bar"><i class="lights"></i><span>Terminal</span><button id="copy" type="button" aria-live="polite">Copy</button></div>
-      <pre id="lines"><code>git clone https://github.com/thanhphuchuynh/joindow.git
+<div class="row" id="get">
+  <section class="pane cobalt last"><h2 class="huge">Get Joindow</h2><div class="btns"><a class="btn" href="https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.1/Joindow.dmg">Download for Mac</a><a class="btn b" href="https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.1">Release notes</a></div><p class="fine">Version 0.2.1. Free. Apple silicon, macOS 14 or later.</p>
+    <p class="foot warn"><b>The first time, macOS will stop it from opening,</b> because Apple hasn’t checked this app. To open it, go to System Settings, then Privacy &amp; Security, and click Open Anyway.</p></section>
+  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Get Joindow"></div>
+  <section class="pane ink last"><h2>Or build it</h2><p class="fine">You need Apple’s command line tools. If they’re missing, run <code>xcode-select --install</code> first.</p>
+    <pre id="lines" tabindex="0" aria-label="Commands to build Joindow"><code>git clone https://github.com/thanhphuchuynh/joindow.git
 ./joindow/macos/build.sh
 open joindow/macos/dist/Joindow.app</code></pre>
-      <p>To let Joindow move windows, enable it in System Settings → Privacy &amp; Security → Accessibility.</p>
-    </details>
-  </div>
-  <footer class="wrap"><span>Open source under the MIT licence</span><a href="#main">Back to the top</a></footer>
-</section>
-
+    <p class="foot"><button class="btn w" id="copy" type="button" aria-live="polite">Copy the commands</button></p></section>
+</div>
+</main>
+<footer><span>Open source, MIT licence</span><a href="#top">Back to the top</a></footer>
 <script src="page.js"></script>
 </body>
 </html>

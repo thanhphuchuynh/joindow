@@ -2,6 +2,10 @@
 
 [Try the browser demo](https://joindow.lab.occuc.com/demo/) · [Website](https://joindow.lab.occuc.com/) · [Contribute](CONTRIBUTING.md) · [Report a security issue](SECURITY.md)
 
+[![Joindow joining three windows on a Mac](docs/trip.jpg)](https://joindow.lab.occuc.com/#watch)
+
+Watch it [plan a trip](docs/trip.mp4), [write a report](docs/demo/report.mp4) or [build a website](docs/fonts/website.mp4).
+
 Joins windows into one, and a few quick things for what's under your pointer. For macOS 14 or later. Open source, MIT.
 
 **Join windows:** hold ⇧ and drag a window beside another. Glass reaches between them. When it connects, let go and they're one large window. A normal drag never joins.
@@ -37,9 +41,9 @@ Clipboard history may contain sensitive text or pictures from apps that don't ma
 
 ## Download
 
-[Download Joindow 0.2.0 for Apple silicon](https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.0/Joindow.dmg) · [Release notes and checksum](https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.0)
+[Download Joindow 0.2.1 for Apple silicon](https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.1/Joindow.dmg) · [Release notes and checksum](https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.1)
 
-Requires macOS 14 or later. Open the disk image and drag Joindow to Applications. This build is ad hoc signed and has not been notarized by Apple, so macOS may block it. You can also build from source below.
+Requires macOS 14 or later. Open the disk image and drag Joindow to Applications. This build is ad hoc signed and has not been notarized by Apple, so macOS stops it the first time. To open it, go to System Settings, then Privacy & Security, and click Open Anyway. You can also build from source below.
 
 ## Build
 

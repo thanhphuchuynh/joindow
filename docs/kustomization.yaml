@@ -2,10 +2,11 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 generatorOptions:
   disableNameSuffixHash: true
+# Each of these may hold 1 MiB, so every one carries one of the three videos.
 configMapGenerator:
   - name: site
-    files: [index.html, page.js, style.css, icon.svg]
+    files: [index.html, page.js, style.css, icon.svg, trip.mp4, trip.jpg, report.jpg, website.jpg]
   - name: demo
-    files: [demo/index.html, demo/app.js, demo/style.css, demo/icon.svg]
+    files: [demo/index.html, demo/app.js, demo/style.css, demo/icon.svg, demo/reach.jpg, demo/report.mp4]
   - name: fonts
-    files: [fonts/funnel-display.woff2, fonts/funnel-sans.woff2, fonts/LICENSE.txt]
+    files: [fonts/anybody.woff2, fonts/funnel-sans.woff2, fonts/LICENSE.txt, fonts/LICENSE-anybody.txt, fonts/website.mp4]
