@@ -993,7 +993,10 @@ final class FitWindows {
             case .bottom: CGPoint(x: x, y: frame.maxY - 40)
             case .top: CGPoint(x: x, y: frame.minY + 40)
             }
-            guard let seen = others.first(where: { $0.frame.contains(side) }), numbers.contains(seen.number) else { return }
+            // The middle can be right on a gap between two of the group's windows, so look a little further along too.
+            let along: CGFloat = TileGroup.gap * 2, sideways = m.edge == .left || m.edge == .right
+            let spots = [0, along, -along].map { CGPoint(x: side.x + (sideways ? 0 : $0), y: side.y + (sideways ? $0 : 0)) }
+            guard let seen = spots.lazy.compactMap({ p in others.first { $0.frame.contains(p) } }).first, numbers.contains(seen.number) else { return }
             // Ask about both at once, so there's only one wait.
             let (a, b) = (canJoin(seen), canJoin(top, moving: true))
             guard a, b else { return }
