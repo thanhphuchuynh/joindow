@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Mor: new features</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ease:cubic-bezier(.2,1.15,.3,1)}
+body{height:100vh;overflow:hidden;font:13px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;color:#f5f5f7;user-select:none;-webkit-user-select:none;
+background:radial-gradient(90% 80% at 15% 15%,#f3a77b,transparent 60%),radial-gradient(80% 90% at 85% 20%,#7f8cf2,transparent 60%),radial-gradient(90% 90% at 70% 100%,#1fa3b8,transparent 65%),#8b5f9e}
+button,input{font:inherit;color:inherit;border:0;background:none}button{cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.glass{background:rgba(40,40,60,.28);backdrop-filter:blur(28px) saturate(1.7);-webkit-backdrop-filter:blur(28px) saturate(1.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),0 16px 46px rgba(0,0,0,.32)}
+.pop{position:fixed;z-index:850;border-radius:24px;padding:14px;opacity:0;scale:.3;pointer-events:none;transition:opacity .16s,scale .34s var(--ease)}
+.pop.on{opacity:1;scale:1;pointer-events:auto}
+#menu{position:fixed;inset:0 0 auto;height:32px;z-index:900;display:flex;align-items:center;padding:0 12px;gap:4px;background:#0002;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+#menu b{margin-right:auto;font-weight:600}#menu time{margin-left:6px;font-weight:500}
+.mi{width:30px;height:26px;border-radius:8px;font-size:14px;display:grid;place-items:center;touch-action:none}.mi:hover,.mi.on{background:#fff4}
+.mi svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tabs{position:fixed;top:44px;left:50%;translate:-50% 0;z-index:800;display:flex;gap:3px;padding:4px;border-radius:99px;white-space:nowrap}
+#tabs button{padding:7px 15px;border-radius:99px;font-weight:500}#tabs button[aria-selected=true]{background:#fff;color:#1d1d1f}
+#hint{position:fixed;top:94px;left:50%;translate:-50% 0;z-index:790;font-size:15px;font-weight:500;text-align:center;width:92vw;text-shadow:0 1px 5px #0009}
+#plate{position:absolute;border-radius:24px;z-index:10}
+.win{position:absolute;border-radius:16px;overflow:hidden;background:#1e1e20;z-index:20;box-shadow:0 0 0 .5px #0008;touch-action:none}
+.win,#plate{transition:left .38s var(--ease),top .38s var(--ease),width .38s var(--ease),height .38s var(--ease),opacity .25s,scale .35s var(--ease)}
+.now .win,.now #plate{transition:opacity .25s,scale .35s}
+.win.off,#plate.off{opacity:0;scale:.2;pointer-events:none}
+.win.lift{z-index:60;transition:opacity .2s,scale .2s;scale:.4;opacity:.95;box-shadow:0 24px 60px #000a;pointer-events:none}
+.win.target::after{content:"Swap";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 3px #3d9bff;background:#0a6cf566;display:grid;place-items:start center;padding-top:8px;font-size:17px;font-weight:600}
+.bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#2b2b2e;font-weight:600;font-size:12.5px}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bar i+i{background:#febc2e}.bar i+i+i{background:#28c840}.bar span{margin-left:8px;opacity:.85}
+.body{padding:18px;line-height:1.6;opacity:.88}.body h2{font-size:17px;margin-bottom:6px}
+#ctl{position:absolute;z-index:70;display:flex;align-items:center;gap:8px;padding:0 9px;height:36px;border-radius:99px;opacity:0;scale:.6;pointer-events:none;transition:opacity .18s,scale .25s var(--ease)}
+#ctl.on{opacity:1;scale:1;pointer-events:auto}#ctl i{width:46px;height:5px;border-radius:5px;background:#fffa;margin:0 6px}
+.chip{height:26px;padding:0 13px;border-radius:99px;background:#0000004d;font-weight:500;font-size:12px}.chip:hover{background:#00000085}.chip.blue{background:#0a6cf5}.chip.blue:hover{background:#2b83ff}
+.pics{display:flex;gap:8px;justify-content:center}.pic{width:104px;padding:8px;border-radius:14px;text-align:center;font-size:11px;font-weight:500}.pic:hover,.pic.on{background:#fff3}
+.map{position:relative;height:58px;margin-bottom:7px}.map span{position:absolute;border-radius:6px;background:#ffffff40;display:grid;place-items:center;font-size:13px;line-height:1;border:1.5px solid transparent;background-clip:padding-box}.pic.on .map span,.pic:hover .map span{background-color:#0a6cf5cc}
+.saved{display:flex;align-items:center;gap:14px;width:270px;padding:8px 10px;border-radius:14px;text-align:left}.saved:hover{background:#fff3}.saved .map{width:84px;height:50px;margin:0;flex:none}.saved strong{display:block;font-size:14px}.saved small{opacity:.85}
+.row{display:flex;align-items:center}.del{width:26px;height:26px;border-radius:50%;opacity:.75}.del:hover{background:#fff4;opacity:1}
+.pop h3{font-size:13px;margin:0 8px 8px}
+.pop input{background:#0000004d;border-radius:10px;padding:8px 11px;width:190px;user-select:text;-webkit-user-select:text}
+#dock{position:fixed;bottom:12px;left:50%;translate:-50% 0;display:flex;gap:10px;padding:9px;border-radius:24px;z-index:700}#dock span{width:46px;height:46px;border-radius:12px;font-size:24px;background:#fff3;display:grid;place-items:center}
+.file{position:absolute;width:96px;text-align:center;z-index:15;touch-action:none;padding:6px 2px;border-radius:12px;font-weight:500;text-shadow:0 1px 4px #000b;font-size:12px}.file .em{display:block;font-size:46px;line-height:56px;pointer-events:none}.file.hot{background:#0a6cf5b3}
+#ghost{position:fixed;z-index:999;pointer-events:none;translate:-50% -50%;text-align:center;font-weight:500;font-size:12px;text-shadow:0 1px 4px #000b;filter:drop-shadow(0 8px 12px #0007)}#ghost .em{display:block;font-size:46px;line-height:52px}#ghost em{position:absolute;top:-4px;right:-8px;background:#0a6cf5;border-radius:99px;font-style:normal;padding:2px 8px}
+#shelf{position:fixed;right:14px;top:50%;width:122px;min-height:210px;margin-top:-150px;z-index:600;border-radius:26px;padding:12px;translate:160px 0;opacity:0;transition:translate .38s var(--ease),opacity .2s,scale .2s;display:flex;flex-direction:column;align-items:center;gap:6px}
+#shelf.on{translate:0 0;opacity:1}#shelf.hot{scale:1.05;box-shadow:inset 0 0 0 3px #3d9bff,0 16px 46px #0006}
+#shelf p{margin:auto;text-align:center;opacity:.9;line-height:1.5}#shelf .it{position:relative;width:98px;text-align:center;font-size:11px;font-weight:500;padding:4px;border-radius:12px;touch-action:none}#shelf .it:hover{background:#fff3}#shelf .it .em{display:block;font-size:34px;line-height:42px;pointer-events:none}
+#shelf .x{position:absolute;top:0;right:2px;width:20px;height:20px;border-radius:50%;background:#000a;font-size:10px;opacity:0}#shelf .it:hover .x,#shelf .x:focus-visible{opacity:1}
+#drop{position:absolute;z-index:20;touch-action:none}#drop.hot{box-shadow:inset 0 0 0 3px #3d9bff}#drop .at{display:inline-block;background:#fff2;border-radius:9px;padding:4px 10px;margin:6px 6px 0 0}
+#tree{width:344px;transform-origin:50% 100%}#tree .path{display:flex;gap:2px;align-items:center;margin-bottom:8px;font-weight:600;flex-wrap:wrap}#tree .path span{padding:4px 9px;border-radius:9px}#tree .path span.hot{background:#0a6cf5}
+#tree .kids{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;min-height:92px;border-radius:14px}#tree .kids.hot{background:#0a6cf54d}#tree .kid{text-align:center;padding:6px 2px 9px;border-radius:14px;font-weight:500;font-size:12px;position:relative}#tree .kid .em{display:block;font-size:40px;line-height:50px}#tree .kid.hot{background:#0a6cf5}#tree .kid.hot.deep::after{content:"";position:absolute;left:14px;bottom:4px;height:3px;border-radius:3px;background:#fff;animation:fill .5s linear forwards}@keyframes fill{from{width:0}to{width:calc(100% - 28px)}}
+#tree .none{grid-column:1/-1;margin:auto;opacity:.9}
+#toast{position:fixed;bottom:98px;left:50%;translate:-50% 0;z-index:950;border-radius:99px;padding:9px 10px 9px 18px;display:flex;gap:14px;align-items:center;font-weight:500;opacity:0;scale:.7;pointer-events:none;transition:.25s var(--ease);white-space:nowrap}#toast.on{opacity:1;scale:1;pointer-events:auto}
+#shot{position:fixed;left:50%;top:126px;translate:-50% 0;z-index:500}
+#flash{position:fixed;inset:0;background:#fff;z-index:990;opacity:0;pointer-events:none}#flash.go{animation:fl .4s}@keyframes fl{20%{opacity:.8}}
+#hidden{top:40px;right:12px;padding:8px 10px;border-radius:18px;transform-origin:70% 0}#hidden .r{display:flex;gap:4px;min-width:150px;min-height:28px;justify-content:center}#hidden small{display:block;text-align:center;opacity:.9;margin-top:5px}
+.mi.drag{opacity:.25}.landing{background:#0a6cf580!important}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div id="menu"><b>Desktop</b><span id="bar" style="display:flex;gap:2px"></span><button class="mi" id="more" aria-label="Show hidden icons"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><button class="mi" id="mor" aria-label="Mor saved groups"><svg viewBox="0 0 16 16"><rect x="1.5" y="3" width="6" height="10" rx="2"/><rect x="9.5" y="3" width="5" height="10" rx="2"/></svg></button><time>Thu 9:41</time></div>
+<div id="tabs" class="glass" role="tablist"></div><div id="hint" aria-live="polite"></div>
+<div id="plate" class="glass"></div><div id="ctl" class="glass"><button class="chip" id="layB">Layout</button><i></i><button class="chip" id="saveB">Save</button></div>
+<button class="chip" id="shot">Pretend to take a screenshot</button>
+<div id="desk"></div><div id="shelf" class="glass"></div>
+<div id="tree" class="glass pop"></div><div id="lay" class="glass pop"></div><div id="save" class="glass pop"></div><div id="list" class="glass pop"></div><div id="hidden" class="glass pop"></div>
+<div id="dock" class="glass"><span>📝</span><span>🧭</span><span>🎵</span><span>✉️</span></div>
+<div id="toast" class="glass"><span></span><button class="chip">Undo</button></div><div id="flash"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],B=document.body
+const el=(tag,cls,html='')=>{const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e}
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const say=t=>$('#hint').textContent=t
+let undo=null,tt
+function toast(t,f){$('#toast span').textContent=t;undo=f;$('#toast button').hidden=!f;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),5000)}
+$('#toast button').onclick=()=>{$('#toast').classList.remove('on');undo&&undo()}
+const hit=(e,x,y)=>{if(!e||e.hidden)return false;const r=e.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
+let stopDrag=null
+/* One drag at a time. Shift can be pressed or let go at any moment. */
+function track(e,move,up){e.preventDefault();let x=e.clientX,y=e.clientY,sh=e.shiftKey;const m=v=>{x=v.clientX;y=v.clientY;sh=v.shiftKey;move(x,y,sh)},k=v=>{if(v.key==='Shift'){sh=v.type==='keydown';move(x,y,sh)}if(v.key==='Escape')end(true)}
+ const end=c=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u);removeEventListener('pointercancel',cn);removeEventListener('keydown',k);removeEventListener('keyup',k);stopDrag=null;up(x,y,sh,c)},u=()=>end(false),cn=()=>end(true)
+ addEventListener('pointermove',m);addEventListener('pointerup',u);addEventListener('pointercancel',cn);addEventListener('keydown',k);addEventListener('keyup',k);stopDrag=()=>end(true)}
+const pops=['#lay','#save','#list','#hidden'],shut=(...keep)=>pops.forEach(p=>{if(!keep.includes(p))$(p).classList.remove('on')})
+function open(p,x,y,origin){const e=$(p);shut(p);e.classList.add('on');e.style.transformOrigin=origin||'50% 0';e.style.left=Math.max(12,Math.min(innerWidth-e.offsetWidth-12,x-e.offsetWidth/2))+'px';e.style.top=y+'px'}
+addEventListener('pointerdown',e=>{if(!e.target.closest('.pop,#ctl,#mor,#more'))shut()})
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()})
+
+/* ---------- windows and groups ---------- */
+const APPS=[['Notes','📝','<h2>Trip plan</h2>Book the hotel<br>Pack the camera'],['Browser','🧭','<h2>Places to visit</h2>Old Town, the river walk and the night market.'],['Music','🎵','<h2>Now playing</h2>Evening Drive'],['Mail','✉️','<h2>Inbox</h2>Anna: Tickets are ready<br>Ben: See you on Friday']]
+const T=1/3,LAY={'Halves':[[0,0,.5,1],[.5,0,.5,1]],'Wide and narrow':[[0,0,.66,1],[.66,0,.34,1]],'Top and bottom':[[0,0,1,.5],[0,.5,1,.5]],'One large':[[0,0,.6,1],[.6,0,.4,.5],[.6,.5,.4,.5]],'Columns':[[0,0,T,1],[T,0,T,1],[2*T,0,T,1]],'Rows':[[0,0,1,T],[0,T,1,T],[0,2*T,1,T]],'Four corners':[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.5,.5],[.5,.5,.5,.5]],'One large, three small':[[0,0,.6,1],[.6,0,.4,T],[.6,T,.4,T],[.6,2*T,.4,T]]}
+const wins=APPS.map(([n,i,b],k)=>{const e=el('div','win off',`<div class="bar"><i></i><i></i><i></i><span>${n}</span></div><div class="body">${b}</div>`);B.append(e);e.querySelector('.bar').onpointerdown=v=>winDrag(v,k);return e})
+let G={ids:[],lay:'Halves',x:0,y:0,w:0,h:0},saved=[{name:'Work',ids:[3,1,0],lay:'One large'},{name:'Relax',ids:[2,1],lay:'Wide and narrow'}]
+const map=(lay,ids)=>'<div class="map">'+LAY[lay].map(([x,y,w,h],i)=>`<span style="left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%">${APPS[ids[i]][1]}</span>`).join('')+'</div>'
+function size(){G.w=Math.min(900,innerWidth*.72);G.h=Math.min(430,innerHeight-346);G.x=(innerWidth-G.w)/2;G.y=196}
+function draw(now){B.classList.toggle('now',!!now);const s=e=>e.style;$('#plate').classList.toggle('off',!G.ids.length)
+ wins.forEach((e,k)=>{const i=G.ids.indexOf(k);e.classList.toggle('off',i<0);if(i<0)return;const [x,y,w,h]=LAY[G.lay][i],W=G.w+8,H=G.h+8;s(e).left=G.x+x*W+'px';s(e).top=G.y+y*H+'px';s(e).width=w*W-8+'px';s(e).height=h*H-8+'px'})
+ const p=$('#plate');s(p).left=G.x-8+'px';s(p).top=G.y-8+'px';s(p).width=G.w+16+'px';s(p).height=G.h+16+'px';const c=$('#ctl');s(c).left=G.x+G.w/2-c.offsetWidth/2+'px';s(c).top=G.y-50+'px'}
+function winDrag(e,k){if(e.button)return;const s={x:G.x,y:G.y},o={x:e.clientX,y:e.clientY},w=wins[k],r=w.getBoundingClientRect();let to=null,lifted=false
+ track(e,(x,y,sh)=>{if(sh){if(!lifted){lifted=true;w.classList.add('lift');w.style.transformOrigin=(o.x-r.left)+'px '+(o.y-r.top)+'px'}w.style.left=r.left+x-o.x+'px';w.style.top=r.top+y-o.y+'px';to=G.ids.find(i=>i!==k&&hit(wins[i],x,y))??null;wins.forEach((v,i)=>v.classList.toggle('target',i===to));say(to===null?'Drop it on another window to swap them':'Let go to swap '+APPS[k][0]+' and '+APPS[to][0])}
+  else if(lifted){lifted=false;to=null;w.classList.remove('lift');wins.forEach(v=>v.classList.remove('target'));draw()}
+  else{G.x=s.x+x-o.x;G.y=s.y+y-o.y;draw(true)}},(x,y,sh,cancel)=>{wins.forEach(v=>v.classList.remove('target','lift'));if(cancel){G.x=s.x;G.y=s.y}
+  else if(lifted&&to!==null){const a=G.ids.indexOf(k),b=G.ids.indexOf(to),was=[...G.ids];G.ids[a]=to;G.ids[b]=k;toast('Swapped '+APPS[k][0]+' and '+APPS[to][0],()=>{G.ids=was;draw()})}
+  G.x=Math.max(10,Math.min(G.x,innerWidth-G.w-10));G.y=Math.max(140,Math.min(G.y,innerHeight-G.h-20));draw();say(TABS[tab][1])})}
+let hideC;addEventListener('pointermove',e=>{const on=G.ids.length&&!stopDrag&&(e.clientX>G.x-8&&e.clientX<G.x+G.w+8&&e.clientY>G.y-70&&e.clientY<G.y+40||pops.slice(0,2).some(p=>$(p).classList.contains('on')));clearTimeout(hideC);if(on)$('#ctl').classList.add('on');else hideC=setTimeout(()=>$('#ctl').classList.remove('on'),160)})
+$('#ctl').onfocusin=()=>$('#ctl').classList.add('on')
+const under=id=>{const r=$(id).getBoundingClientRect();return[r.left+r.width/2,r.bottom+12]}
+$('#layB').onclick=()=>{const p=$('#lay');p.innerHTML='<div class="pics"></div>';for(const l in LAY)if(LAY[l].length===G.ids.length){const b=el('button','pic'+(l===G.lay?' on':''),map(l,G.ids)+l);b.onclick=()=>{G.lay=l;p.querySelectorAll('.pic').forEach(x=>x.classList.toggle('on',x===b));draw()};p.firstChild.append(b)}open('#lay',...under('#layB'))}
+$('#saveB').onclick=()=>{const p=$('#save');p.innerHTML='<form class="row" style="gap:8px"><input aria-label="Group name" maxlength="24"><button class="chip blue">Save</button></form>';const i=p.querySelector('input');i.value=G.ids.map(k=>APPS[k][0]).join(' + ').slice(0,24);p.querySelector('form').onsubmit=e=>{e.preventDefault();const g={name:i.value.trim()||'My group',ids:[...G.ids],lay:G.lay};saved.push(g);shut();toast('Saved “'+g.name+'”',()=>{saved=saved.filter(x=>x!==g)});const m=$('#mor');m.classList.add('on');setTimeout(()=>m.classList.remove('on'),900);say('Click the Mor icon at the top right to open it any time.')};open('#save',...under('#saveB'));i.focus();i.select()}
+function list(){const p=$('#list');p.innerHTML='<h3>Saved groups</h3>'+(saved.length?'':'<p style="padding:8px;width:270px">Nothing saved yet. Point at the top of a group and click Save.</p>');saved.forEach(g=>{const r=el('div','row'),b=el('button','saved',map(g.lay,g.ids)+`<span><strong>${esc(g.name)}</strong><small>${g.ids.map(k=>APPS[k][0]).join(', ')}</small></span>`),d=el('button','del','✕');d.setAttribute('aria-label','Delete '+g.name);d.onclick=()=>{const at=saved.indexOf(g);saved.splice(at,1);list();toast('Deleted “'+g.name+'”',()=>{saved.splice(at,0,g);if(p.classList.contains('on'))list()})}
+ b.onclick=()=>{shut();G.ids=[];draw();setTimeout(()=>{size();G.ids=[...g.ids];G.lay=g.lay;draw();say('“'+g.name+'” is open. Every window went back to its place.')},260)};r.append(b,d);p.append(r)});const r=$('#mor').getBoundingClientRect();open('#list',r.left,40,'85% 0')}
+$('#mor').onclick=()=>$('#list').classList.contains('on')?shut():(tab==='groups'||go('groups'),list())
+
+/* ---------- files, shelf and folders ---------- */
+const tree=()=>({Projects:{'2025':{},'2026':{Invoices:{},Photos:{},Contracts:{Signed:{}}},Archive:{}},Family:{Holiday:{Summer:{},Winter:{}},Birthdays:{}}}),TREE=tree(),ICON={'Photo.jpg':'🖼️','Report.pdf':'📄','Song.mp3':'🎧'}
+let files,shelf,mail,shots
+function desk(){const d=$('#desk');d.innerHTML='';let y=170;const add=(n,ic,x,yy,f)=>{const e=el('div','file',`<span class="em">${ic}</span>${esc(n)}`);e.style.left=x+'px';e.style.top=yy+'px';if(f)e.dataset.folder=n;else e.onpointerdown=v=>fileDrag(v,[{n,ic}]);e.dataset.n=n;d.append(e)}
+ files.forEach(n=>{add(n,ICON[n],50,y);y+=104});add('Projects','📁',innerWidth*.34,innerHeight-240,1);add('Family','📁',innerWidth*.34+130,innerHeight-240,1)
+ const m=el('div','win',`<div class="bar"><i></i><i></i><i></i><span>New message</span></div><div class="body"><h2>To: Anna</h2>Here are the files.<div>${mail.map(f=>`<span class="at">${f.ic} ${esc(f.n)}</span>`).join('')||'<span class="at">Drop files here</span>'}</div></div>`);m.id='drop';m.style.cssText=`left:${innerWidth*.34}px;top:170px;width:${Math.min(430,innerWidth*.4)}px;height:200px`;d.append(m)}
+function shelfDraw(force){const s=$('#shelf');s.innerHTML='';s.classList.toggle('on',tab==='files'&&(force||shelf.length>0));if(!shelf.length)s.append(el('p','','Drop here to keep for later'))
+ shelf.forEach(f=>{const i=el('div','it',`<span class="em">${f.ic}</span>${esc(f.n)}`),x=el('button','x','✕');x.setAttribute('aria-label','Remove '+f.n+' from shelf');x.onpointerdown=e=>e.stopPropagation();x.onclick=()=>{shelf=shelf.filter(v=>v!==f);shelfDraw()};i.onpointerdown=e=>fileDrag(e,[f],true);i.append(x);s.append(i)})
+ if(shelf.length>1){const a=el('button','chip','Drag all '+shelf.length);a.style.touchAction='none';a.onpointerdown=e=>fileDrag(e,[...shelf],true);s.append(a)}}
+let path=null,timer=null,wait=null
+const at=p=>p.reduce((t,n)=>t[n],TREE)
+function treeDraw(){const t=$('#tree'),kids=Object.keys(at(path));t.innerHTML='<div class="path">'+path.map((n,i)=>`<span data-up="${i}">${n}</span>`).join('›')+'</div><div class="kids">'+(kids.length?kids.map(n=>`<div class="kid ${Object.keys(at([...path,n])).length?'deep':''}" data-kid="${n}"><span class="em">📁</span>${n}</div>`).join(''):'<p class="none">Empty. Let go to put it here.</p>')+'</div>'}
+function treeOpen(f){path=[f.dataset.folder];treeDraw();const t=$('#tree'),r=f.getBoundingClientRect();t.style.left=Math.max(10,r.left+r.width/2-172)+'px';t.style.top='auto';t.style.bottom=innerHeight-r.top-6+'px';t.classList.add('on')}
+function treeShut(){path=null;wait=null;clearTimeout(timer);$('#tree').classList.remove('on')}
+function later(key,ms,f){if(wait===key)return;wait=key;clearTimeout(timer);if(f)timer=setTimeout(()=>{wait=null;f()},ms)}
+function fileDrag(e,fs,fromShelf){if(e.button)return;let gh=null,goal=null;const o=[e.clientX,e.clientY]
+ const look=(x,y,sh)=>{if(!gh){if(Math.hypot(x-o[0],y-o[1])<5&&!sh)return;gh=el('div','',`<span class="em">${fs[0].ic}</span>${fs.length>1?fs.length+' files<em>'+fs.length+'</em>':esc(fs[0].n)}`);gh.id='ghost';B.append(gh)}
+  gh.style.left=x+'px';gh.style.top=y+'px';$$('.hot').forEach(v=>v.classList.remove('hot'));goal=null;const s=$('#shelf');if(!fromShelf)shelfShow(sh)
+  if(sh&&path&&hit($('#tree'),x,y)){const c=$$('#tree [data-up],#tree [data-kid]').find(v=>hit(v,x,y));if(c&&c.dataset.kid){c.classList.add('hot');const to=[...path,c.dataset.kid];goal={folder:to};later(to.join('/'),520,c.classList.contains('deep')?()=>{path=to;treeDraw();look(x,y,sh)}:null);say('Let go to put it in '+to.join(' › '))}
+   else if(c&&+c.dataset.up<path.length-1){c.classList.add('hot');const to=path.slice(0,+c.dataset.up+1);goal={folder:to};later('up'+to.join('/'),420,()=>{path=to;treeDraw();look(x,y,sh)});say('Going back to '+to.at(-1))}
+   else{later('here',0,null);$('#tree .kids').classList.add('hot');goal={folder:[...path]};say('Let go to put it in '+path.join(' › '))}return}
+  const f=$$('[data-folder]').find(v=>hit(v,x,y));if(f){f.classList.add('hot');goal={folder:[f.dataset.folder]};if(sh&&path?.[0]!==f.dataset.folder)later('open'+f.dataset.folder,160,()=>{treeOpen(f);look(x,y,sh)});say(sh?'Move up into the glass to go deeper':'Hold Shift to look inside '+f.dataset.folder);return}
+  if(!sh)treeShut();else if(path)later('shut',450,()=>treeShut());else later('',0,null)
+  if(!fromShelf&&sh&&hit(s,x,y)){s.classList.add('hot');goal={shelf:1};say('Let go to keep it on the shelf');return}
+  if(hit($('#drop'),x,y)){$('#drop').classList.add('hot');goal={mail:1};say('Let go to attach');return}
+  say(fromShelf?'Drag it to the message or a folder':sh?'Drop it on the shelf, or point at a folder':'Hold Shift to see the shelf')}
+ track(e,look,(x,y,sh,cancel)=>{gh&&gh.remove();$$('.hot').forEach(v=>v.classList.remove('hot'));treeShut();if(gh&&!cancel&&goal)land(goal,fs,fromShelf);else say(TABS.files[1]);shelfDraw()})}
+const shelfShow=on=>{const s=$('#shelf');s.classList.toggle('on',on||shelf.length>0)}
+function land(goal,fs,fromShelf){const was={files:[...files],shelf:[...shelf],mail:[...mail]},back=()=>{({files,shelf,mail}=was);desk();shelfDraw()},names=fs.length>1?fs.length+' files':fs[0].n
+ if(goal.shelf){fs.forEach(f=>{if(!shelf.some(v=>v.n===f.n))shelf.push(f)});say('It’s on the shelf. Drag it out whenever you need it.');return}
+ if(fromShelf)shelf=shelf.filter(f=>!fs.includes(f));if(goal.mail){fs.forEach(f=>{if(!mail.some(v=>v.n===f.n))mail.push(f)});toast('Attached '+names,back)}
+ else{files=files.filter(n=>!fs.some(f=>f.n===n));shelf=shelf.filter(f=>!fs.some(v=>v.n===f.n));toast('Moved '+names+' to '+goal.folder.join(' › '),back)}desk();say(TABS.files[1])}
+$('#shot').onclick=()=>{const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');shots++;if(shelf.length>3)shelf.shift();shelf.push({n:'Screenshot '+shots,ic:'📸'});setTimeout(shelfDraw,250);say('Your screenshot is on the shelf. Drag it into the message.')}
+
+/* ---------- menu bar ---------- */
+const NAMES={'🔋':'Battery','📶':'Wi-Fi','🔊':'Sound','☁️':'Cloud','🎨':'Colours','🛡️':'Shield','🗓️':'Calendar','🌙':'Focus'}
+let shown=['📶','🔋','🔊','🗓️'],away=['☁️','🎨','🛡️','🌙']
+function bar(){const mk=(i,hid)=>{const b=el('button','mi',i);b.dataset.i=i;b.title=NAMES[i];b.setAttribute('aria-label',NAMES[i]);b.onpointerdown=e=>iconDrag(e,i,hid);return b};$('#bar').replaceChildren(...shown.map(i=>mk(i,false)))
+ const r=el('div','r');r.append(...away.map(i=>mk(i,true)));if(!away.length)r.append(el('span','','Drag icons here to hide them'));$('#hidden').replaceChildren(r,el('small','','Drag an icon to hide or show it'))}
+function hiddenOpen(){shut('#hidden');$('#hidden').classList.add('on')}
+$('#more').onclick=()=>$('#hidden').classList.contains('on')?shut():(tab==='menu'||go('menu'),hiddenOpen())
+let onBar=false;$('#menu').onpointerenter=e=>{onBar=true;if(e.shiftKey&&tab==='menu')hiddenOpen()};$('#menu').onpointerleave=()=>onBar=false
+addEventListener('keydown',e=>{if(e.key==='Shift'&&!e.repeat&&onBar&&tab==='menu')hiddenOpen()})
+function iconDrag(e,i,hid){if(tab!=='menu'||e.button)return;let gh=null,o=[e.clientX,e.clientY];const zone=hid?$('#menu'):$('#hidden')
+ track(e,(x,y)=>{if(!gh){if(Math.hypot(x-o[0],y-o[1])<4)return;hiddenOpen();gh=el('div','',`<span class="em" style="font-size:22px;line-height:26px">${i}</span>`);gh.id='ghost';B.append(gh);$(`[data-i="${i}"]`).classList.add('drag')}gh.style.left=x+'px';gh.style.top=y+'px';zone.classList.toggle('landing',hit(zone,x,y))},(x,y,s,cancel)=>{zone.classList.remove('landing');gh?.remove();if(!gh)return say(NAMES[i]+' clicked. It works the same as before.');
+  if(!cancel&&hit(zone,x,y)){const a=[...shown],b=[...away];if(hid){away=away.filter(v=>v!==i);shown.push(i)}else{shown=shown.filter(v=>v!==i);away.push(i)}toast(NAMES[i]+(hid?' is always shown':' is hidden'),()=>{shown=a;away=b;bar()})}bar()})}
+
+/* ---------- scenes ---------- */
+const TABS={groups:['Saved groups','Point at the top of the group and click Save. Open saved groups from the Mor icon, top right.'],swap:['Swap windows','Hold Shift and drag one title bar onto another window. Or point at the top and click Layout.'],files:['Shelf and folders','Hold Shift while dragging a file: drop it on the shelf, or point at a folder to go inside.'],menu:['Tidy menu bar','Hold Shift and point at the menu bar to see the hidden icons. Drag icons between the two.']}
+let tab='groups'
+function go(t){stopDrag&&stopDrag();tab=t;shut();$('#toast').classList.remove('on');$('#ctl').classList.remove('on');$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));say(TABS[t][1]);size();G.ids=t==='groups'?[0,1]:t==='swap'?[0,1,2]:[];G.lay=t==='swap'?'One large':'Halves';draw();files=Object.keys(ICON);shelf=[];mail=[];shots=0;const f=t==='files';$('#shot').hidden=!f;if(f)desk();else $('#desk').innerHTML='';shelfDraw();treeShut();bar()}
+for(const t in TABS){const b=el('button','',TABS[t][0]);b.dataset.t=t;b.setAttribute('role','tab');b.onclick=()=>go(t);$('#tabs').append(b)}
+go(TABS[location.hash.slice(1)]?location.hash.slice(1):'groups');addEventListener('resize',()=>go(tab))
+</script></body></html>

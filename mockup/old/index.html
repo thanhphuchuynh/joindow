@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-look="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mor: interactive mockup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="wall" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#123f46"/><stop offset=".55" stop-color="#5f9a92"/><stop offset="1" stop-color="#d9dcae"/></linearGradient></defs>
+  <path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+  <circle cx="1040" cy="430" r="92" fill="#f4e9b8"/>
+  <path fill="#48877f" d="M0 560C240 430 420 610 700 530s520-150 900 10v460H0z"/>
+  <path fill="#2b6764" d="M0 690c260-120 470 60 780-20s540-90 820 30v300H0z"/>
+  <path fill="#174a4c" d="M0 800c320-90 560 70 880 10s480-60 720 10v180H0z"/>
+  <path fill="#0c3337" d="M0 910c300-60 700 50 1000 0s420-30 600 10v80H0z"/>
+</svg>
+
+<header class="menubar">
+  <strong>Finder</strong><span>File</span><span>Edit</span><span>View</span>
+  <div class="status">
+    <button id="arrow" aria-label="Show tucked menu bar apps"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <button id="mor" aria-label="Mor settings"><svg viewBox="0 0 16 16"><path d="M2 13V6a3 3 0 0 1 6 0v7M8 6a3 3 0 0 1 6 0v4"/><circle cx="14" cy="13" r=".8"/></svg></button>
+    <span id="time"></span>
+  </div>
+</header>
+
+<main id="desk" aria-label="Desktop"></main>
+<div id="windows"></div>
+<button id="edge" aria-label="Open screenshot shelf"></button>
+<nav id="dock" aria-label="Dock"></nav>
+
+<aside id="guide">
+  <header><h1>Try the mockup</h1><button id="guideToggle" aria-expanded="true">Hide</button></header>
+  <ol>
+    <li data-step="edit"><b>Edit a file</b><span>Point at a photo, video or PDF. Double-tap <kbd>⌥</kbd>, or right-click.</span></li>
+    <li data-step="folder"><b>File something deep</b><span>Drag a file onto Work and hold. Rest on a folder to go in, then let go.</span></li>
+    <li data-step="dock"><b>Find a window</b><span>Rest on an app in the Dock.</span></li>
+    <li data-step="shelf"><b>Get a screenshot</b><span>Touch the left edge of the screen. Search for “invoice”.</span></li>
+    <li data-step="menu"><b>Open tucked apps</b><span>Rest on the arrow in the menu bar.</span></li>
+    <li data-step="fit"><b>Fit windows together</b><span>Drag a window by its title onto the edge of another. Then drag the handle between them. <button id="openThree">Open three windows</button></span></li>
+  </ol>
+</aside>
+
+<div id="tail"></div>
+<section id="panel" role="dialog" aria-label="Mor panel" hidden></section>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+<script src="windows.js"></script>
+</body>
+</html>
