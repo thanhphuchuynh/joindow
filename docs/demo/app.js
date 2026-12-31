@@ -11,7 +11,10 @@ const PATH = {
   swap: 'M2.500 5.500h10M10 3l2.500 2.500L10 8M13.500 10.500h-10M6 8l-2.500 2.500L6 13', shrink: 'M13.500 6.500h-4v-4M9.500 6.500l4-4M2.500 9.500h4v4M6.500 9.500l-4 4',
   person: 'M2.500 5V4A1.500 1.500 0 0 1 4 2.500h1M11 2.500h1A1.500 1.500 0 0 1 13.500 4v1M13.500 11v1a1.500 1.500 0 0 1-1.500 1.500h-1M5 13.500H4A1.500 1.500 0 0 1 2.500 12v-1M8 7.500a1.700 1.700 0 1 0 0-3.400 1.700 1.700 0 0 0 0 3.400M4.800 11.500c.3-1.700 1.600-2.500 3.200-2.500s2.900.8 3.200 2.500',
   text: 'M2.500 5V2.500H5M11 2.500h2.500V5M13.500 11v2.500H11M5 13.500H2.500V11M5.500 6h5M5.500 8.200h5M5.500 10.400h3', cut: 'M5.800 5.600 13 12.500M5.800 10.400 13 3.500M4.300 6.300a1.900 1.900 0 1 0 0-3.800 1.900 1.900 0 0 0 0 3.800M4.300 13.500a1.900 1.900 0 1 0 0-3.800 1.900 1.900 0 0 0 0 3.800',
-  gif: 'M4.500 5.500h7a1.500 1.500 0 0 1 1.500 1.500v5a1.500 1.500 0 0 1-1.500 1.500h-7A1.500 1.500 0 0 1 3 12V7a1.500 1.500 0 0 1 1.500-1.500M4.500 3.200h7M7 7.800v3.400l2.800-1.700z', docs: 'M6 5.500h6A1.500 1.500 0 0 1 13.500 7v5.500A1.500 1.500 0 0 1 12 14H7.500A1.500 1.500 0 0 1 6 12.500zM10 5.500v-2A1.500 1.500 0 0 0 8.500 2H4a1.500 1.500 0 0 0-1.500 1.500V9A1.500 1.500 0 0 0 4 10.500h2', lock: 'M4.500 7h7A1.300 1.300 0 0 1 12.800 8.300v3.900a1.300 1.300 0 0 1-1.300 1.300h-7a1.300 1.300 0 0 1-1.300-1.300V8.300A1.300 1.300 0 0 1 4.500 7M5.300 7V5.200a2.700 2.700 0 0 1 5.400 0V7'
+  gif: 'M4.500 5.500h7a1.500 1.500 0 0 1 1.500 1.500v5a1.500 1.500 0 0 1-1.500 1.500h-7A1.500 1.500 0 0 1 3 12V7a1.500 1.500 0 0 1 1.500-1.500M4.500 3.200h7M7 7.800v3.400l2.800-1.700z', docs: 'M6 5.500h6A1.500 1.500 0 0 1 13.500 7v5.500A1.500 1.500 0 0 1 12 14H7.500A1.500 1.500 0 0 1 6 12.500zM10 5.500v-2A1.500 1.500 0 0 0 8.500 2H4a1.500 1.500 0 0 0-1.500 1.500V9A1.500 1.500 0 0 0 4 10.500h2', crop: 'M4.500 1.500v10h10M1.500 4.500h10v10', hide: 'M2 8s2.300-4 6-4c1.200 0 2.200.4 3.100 1M14 8s-2.300 4-6 4c-1.200 0-2.200-.4-3.100-1M3 13 13 3', page: 'M4 2.500h5l3.500 3.500v6.500a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1M9 2.500V6h3.500',
+  speed: 'M3.200 12.200a6 6 0 1 1 9.600 0M8 9l2.800-3', camera: 'M3 5h2l1-1.500h4L11 5h2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1M8 11a2.200 2.200 0 1 0 0-4.400A2.200 2.200 0 0 0 8 11', sound: 'M3 6.500v3M5.500 4.500v7M8 2.500v11M10.500 5v6M13 6.500v3', mute: 'M2.500 6.200h2L8 3.500v9L4.500 9.800h-2zM10.800 6.300l3 3.400M13.800 6.300l-3 3.400',
+  list: 'm2.500 4.500 1.200 1.200L5.800 3.500M2.500 11l1.200 1.200L5.800 10M8.500 5h5M8.500 11.500h5', split: 'M3 2.500h10v4H3zM3 9.500h10v4H3z', turn: 'M4 7h7v6.500H4zM5 4.500A5 5 0 0 1 13.500 6M13.800 3.300V6.200H11', photo: 'M3 3h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1M2.200 11.500 6 8l3 2.700L11 9l2.800 2.500M10.500 6.200v.1',
+  lock: 'M4.500 7h7A1.300 1.300 0 0 1 12.800 8.300v3.900a1.300 1.300 0 0 1-1.300 1.300h-7a1.300 1.300 0 0 1-1.300-1.300V8.300A1.300 1.300 0 0 1 4.500 7M5.300 7V5.200a2.700 2.700 0 0 1 5.400 0V7'
 }
 const icon = n => `<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="${PATH[n]}"/></svg>`
 
@@ -225,7 +228,7 @@ function meeting(m, s) {
   return e && { e, t: clamp(1 - Math.max(0, d - GAP) / (REACH - GAP), 0, 1) }
 }
 function liquid(meet, moving) {
-  let L = $('#liquid'); if (!L) { L = tag('div', '', '<div style="clip-path:url(#lc)"></div><svg><g filter="url(#rimf)" fill="#fff" fill-opacity=".85"><rect/><rect/><path/></g></svg>'); L.id = 'liquid'; stage.append(L) }
+  let L = $('#liquid'); if (!L) { L = tag('div', '', '<div></div><svg><g filter="url(#rimf)" fill="#fff" fill-opacity=".85"><rect/><rect/><path/></g></svg>'); L.id = 'liquid'; stage.append(L) }
   L.classList.toggle('on', !!meet); if (!meet) return
   const M = 60, a = meet.f, b = moving, x = Math.min(a.x, b.x) - M, y = Math.min(a.y, b.y) - M, w = Math.max(a.x + a.w, b.x + b.w) + M - x, h = Math.max(a.y + a.h, b.y + b.h) + M - y
   put(L, { x, y, w, h }); L.style.zIndex = 9 + Math.min(...[meet.k, 'w:'].map(k => S.order.indexOf(k)).filter(i => i >= 0)) * 8
@@ -235,10 +238,13 @@ function liquid(meet, moving) {
   let d = ''
   if (gap > 4 && room > 8) {
     const t = meet.t, base = Math.min(room, 46 + 150 * t)
-    if (t < TOUCH) { const out = gap / 2 * (t / TOUCH) ** 1.6; for (const [X, o] of [[x0, out], [x1, -out]]) d += `M${P(X, m - base)}C${P(X, m - base * .45, X + o, m - base * .4, X + o, m)}C${P(X + o, m + base * .4, X, m + base * .45, X, m + base)}Z` }
+    if (t < TOUCH) { const out = gap / 2 * (t / TOUCH) ** 1.6; for (const [X, o, v] of [[x0, out, base], [x1, -out, -base]]) d += `M${P(X, m - v)}C${P(X, m - v * .45, X + o, m - v * .4, X + o, m)}C${P(X + o, m + v * .4, X, m + v * .45, X, m + v)}Z` }
     else { const k = (t - TOUCH) / (1 - TOUCH), wa = Math.min(base * .94, 7 + (base - 7) * k), mid = (x0 + x1) / 2; d = `M${P(x0, m - base)}C${P(x0, m - wa, x0 + gap * .2, m - wa, mid, m - wa)}C${P(x1 - gap * .2, m - wa, x1, m - wa, x1, m - base)}L${P(x1, m + base)}C${P(x1, m + wa, x1 - gap * .2, m + wa, mid, m + wa)}C${P(x0 + gap * .2, m + wa, x0, m + wa, x0, m + base)}Z` }
   }
-  for (const s of [$('#lc'), $('g', L)]) { [A, B].forEach((f, i) => { const e = s.children[i]; for (const [n, v] of [['x', f.x], ['y', f.y], ['width', f.w], ['height', f.h], ['rx', 24]]) e.setAttribute(n, v) }); s.children[2].setAttribute('d', d) }
+  const s = $('g', L); [A, B].forEach((f, i) => { const e = s.children[i]; for (const [n, v] of [['x', f.x], ['y', f.y], ['width', f.w], ['height', f.h], ['rx', 24]]) e.setAttribute(n, v) }); s.children[2].setAttribute('d', d)
+  // One outline, all drawn the same way round: browsers only cut blurred glass to shape along a single path.
+  const R = 24, box = f => { const g = turn(f), X = g.x + g.w, Y = g.y + g.h, K = .448 * R; return `M${P(g.x + R, g.y)}L${P(X - R, g.y)}C${P(X - K, g.y, X, g.y + K, X, g.y + R)}L${P(X, Y - R)}C${P(X, Y - K, X - K, Y, X - R, Y)}L${P(g.x + R, Y)}C${P(g.x + K, Y, g.x, Y - K, g.x, Y - R)}L${P(g.x, g.y + R)}C${P(g.x, g.y + K, g.x + K, g.y, g.x + R, g.y)}Z` }
+  const cut = `path("${box(A)}${box(B)}${d}")`; L.firstChild.style.clipPath = L.firstChild.style.webkitClipPath = cut
 }
 
 /* ---------- resizing ---------- */
@@ -370,7 +376,7 @@ addEventListener('keyup', e => { if (e.key !== 'Shift' || !clean || dragging || 
 /* The same press closes whichever card is open. */
 function twice() {
   if ($('#edit.on')) return shut(); if ($('#clip.on')) return clip()
-  const f = (tabbed ? document.activeElement : document.elementFromPoint(mouse.x, mouse.y))?.closest('.file'); f ? edit(f.dataset.n) : clip()
+  const f = (tabbed ? document.activeElement : document.elementFromPoint(mouse.x, mouse.y))?.closest('.file'); f && DO[S.files.find(v => v.n === f.dataset.n)?.k] ? edit(f.dataset.n) : clip()
 }
 
 /* ---------- clipboard ---------- */
@@ -403,38 +409,41 @@ addEventListener('copy', () => { const s = getSelection(), w = document.activeEl
 
 /* ---------- files ---------- */
 let picked = null
-const pic = f => f.k === 'pdf' ? '<svg viewBox="0 0 96 120"><use href="#pdf"/></svg>' : f.cut ? '<svg viewBox="90 60 220 175"><use href="#boat" width="400" height="260"/></svg>' : `<svg viewBox="0 0 156 104"><defs><clipPath id="r6"><rect width="156" height="104" rx="9"/></clipPath></defs><g clip-path="url(#r6)"><use href="#harbour" width="156" height="104"/></g><rect x="1.500" y="1.500" width="153" height="101" rx="8" fill="none" stroke="#fff" stroke-width="3"/>${f.k === 'video' ? '<circle cx="78" cy="52" r="19" fill="#000" fill-opacity=".55"/><path d="m72 42 17 10-17 10z" fill="#fff"/>' : ''}</svg>`
+const pic = f => f.k === 'folder' || f.k === 'sound' ? use(f.k === 'sound' ? 'music' : 'folder') : f.k === 'pdf' ? '<svg viewBox="0 0 96 120"><use href="#pdf"/></svg>' : f.cut ? '<svg viewBox="90 60 220 175"><use href="#boat" width="400" height="260"/></svg>' : `<svg viewBox="0 0 156 104"><defs><clipPath id="r6"><rect width="156" height="104" rx="9"/></clipPath></defs><g clip-path="url(#r6)"><use href="#harbour" width="156" height="104"/></g><rect x="1.500" y="1.500" width="153" height="101" rx="8" fill="none" stroke="#fff" stroke-width="3"/>${f.k === 'video' ? '<circle cx="78" cy="52" r="19" fill="#000" fill-opacity=".55"/><path d="m72 42 17 10-17 10z" fill="#fff"/>' : ''}</svg>`
 function files(add) {
   $$('.file').forEach(e => e.remove()); const per = Math.max(1, Math.floor((innerHeight - 60 - 90) / 106))
   S.files.forEach((f, i) => { const e = tag('div', 'file' + (picked === f.n ? ' on' : '') + (add === f.n ? ' new' : ''), pic(f) + `<span>${esc(f.n)}</span>`); e.tabIndex = 0; e.dataset.n = f.n; e.style.left = innerWidth - 118 - Math.floor(i / per) * 112 + 'px'; e.style.top = 46 + i % per * 106 + 'px'; e.onpointerdown = () => { picked = f.n; $$('.file').forEach(v => v.classList.toggle('on', v === e)) }; e.onfocus = () => picked = f.n; stage.append(e) })
 }
 stage.addEventListener('pointerdown', e => { if (e.target === stage) { picked = null; $$('.file.on').forEach(v => v.classList.remove('on')) } })
+const SHAPES = ['Square', '4:5', '16:9', '9:16'], QUALITY = ['Best', 'Balanced', 'Smallest']
 const DO = {
-  photo: { Convert: ['swap', ['PNG', 'HEIC']], Resize: ['max', ['75%', '50%', '25%']], 'Remove background': ['person'], 'Copy text': ['text'] },
-  video: { Trim: ['cut', null, 'range'], Compress: ['shrink', ['50 MB', '25 MB', '10 MB']], 'Make a GIF': ['gif', ['Small', 'Medium', 'Large'], 'range'] },
-  pdf: { Combine: ['docs'], Shrink: ['shrink', ['Best', 'Balanced', 'Smallest']], 'Add password': ['lock', null, 'pass'] }
+  photo: { Convert: ['swap', ['PNG', 'HEIC']], Shrink: ['shrink', QUALITY], Resize: ['max', ['75%', '50%', '25%']], Crop: ['crop', SHAPES], 'Remove background': ['person'], 'Hide details': ['hide', ['Place and date', 'Faces too']], 'Copy text': ['text'], 'Make a PDF': ['page'] },
+  video: { Trim: ['cut', null, 'range'], Compress: ['shrink', ['50 MB', '25 MB', '10 MB']], 'Make a GIF': ['gif', ['Small', 'Medium', 'Large'], 'range'], Speed: ['speed', ['0.5×', '1.5×', '2×']], 'Convert video': ['swap', ['MP4']], 'Save a picture': ['camera'], 'Just the sound': ['sound'], 'Remove sound': ['mute'] },
+  pdf: { Combine: ['docs'], Shrink: ['shrink', QUALITY], 'Pick pages': ['list', null, 'pages'], Split: ['split'], Rotate: ['turn', ['Left', 'Right', 'Around']], 'Copy text': ['text'], 'Make pictures': ['photo', ['JPEG', 'PNG']], 'Add password': ['lock', null, 'pass'] }
 }
 function edit(n) {
   const f = S.files.find(v => v.n === n)
   const e = $('#edit'), r = $(`.file[data-n="${CSS.escape(f.n)}"]`).getBoundingClientRect(); main(f); pop('#edit', r.x - e.offsetWidth - 12, r.y + r.height / 2 - 130, r.x + r.width / 2, r.y + 36); did('edit')
 }
 const head = (f, t, s, bk) => `<div class="pv">${pic(f)}</div><div class="nm">${bk ? `<button class="bk" aria-label="Back">${icon('back')}</button>` : ''}<strong>${esc(t)}</strong><small>${s}</small></div>`
-function main(f) { const e = $('#edit'); e.innerHTML = head(f, f.n, f.s) + '<div class="acts"></div>'; for (const a in DO[f.k]) { const b = tag('button', 'act', `<i>${icon(DO[f.k][a][0])}</i>${a}`); b.onclick = () => { const [, ch, x] = DO[f.k][a]; ch || x ? options(f, a) : save(f, a) }; $('.acts', e).append(b) } }
+function main(f) { const e = $('#edit'); e.innerHTML = head(f, f.n, f.s) + '<div class="acts"></div>'; for (const a in DO[f.k]) { const b = tag('button', 'act', `<i>${icon(DO[f.k][a][0])}</i>${a === 'Convert video' ? 'Convert' : a}`); b.onclick = () => { const [, ch, x] = DO[f.k][a]; ch || x ? options(f, a) : save(f, a) }; $('.acts', e).append(b) } }
 function options(f, a) {
-  const e = $('#edit'), [, ch, x] = DO[f.k][a], time = v => `0:${String(v).padStart(2, '0')}`; e.innerHTML = head(f, a, 'Saves a copy next to the original', true) + (x === 'range' ? `<label class="rng">Start<input type="range" max="30" value="4"><output>0:04</output></label><label class="rng">End<input type="range" max="30" value="12"><output>0:12</output></label>` : '') + (x === 'pass' ? '<input class="fld" type="password" aria-label="Password" placeholder="Password" autocomplete="new-password">' : '') + '<div class="chs"></div>'
+  const e = $('#edit'), [, ch, x] = DO[f.k][a], time = v => `0:${String(v).padStart(2, '0')}`; e.innerHTML = head(f, a, 'Saves a copy next to the original', true) + (x === 'range' ? `<label class="rng">Start<input type="range" max="30" value="4"><output>0:04</output></label><label class="rng">End<input type="range" max="30" value="12"><output>0:12</output></label>` : '') + (x === 'pages' ? '<input class="fld" aria-label="Pages" placeholder="1-3, 5" value="1-3">' : '') + (x === 'pass' ? '<input class="fld" type="password" aria-label="Password" placeholder="Password" autocomplete="new-password">' : '') + '<div class="chs"></div>'
   $('.bk', e).onclick = () => { main(f); $('.act', e).focus({ preventScroll: true, focusVisible: false }) }; const c = $('.chs', e), [s, t] = $$('[type=range]', e)
   if (s) { s.oninput = () => { s.value = Math.min(s.value, t.value - 1); s.nextSibling.value = time(s.value) }; t.oninput = () => { t.value = Math.max(t.value, +s.value + 1); t.nextSibling.value = time(t.value) } }
   if (ch) ch.forEach(v => { const b = tag('button', 'ch', v); b.onclick = () => save(f, a, v); c.append(b) })
-  else { const b = tag('button', 'ch blue', a === 'Trim' ? 'Save a copy' : 'Lock a copy'), p = $('[type=password]', e); if (p) { b.disabled = true; p.oninput = () => b.disabled = !p.value; p.onkeydown = v => { if (v.key === 'Enter' && p.value) b.click() }; p.focus() } b.onclick = () => save(f, a, t && t.value - s.value); c.append(b) }
+  else { const b = tag('button', 'ch blue', a === 'Add password' ? 'Lock a copy' : 'Save a copy'), p = $('[type=password]', e); if (p) { b.disabled = true; p.oninput = () => b.disabled = !p.value; p.onkeydown = v => { if (v.key === 'Enter' && p.value) b.click() }; p.focus() } b.onclick = () => save(f, a, t && t.value - s.value); c.append(b) }
 }
 function save(f, a, v) {
   const e = $('#edit'); $('.pv', e).classList.add('busy'); $('.pv', e).append(tag('span', 'spin')); $$('button,input', e).forEach(b => b.disabled = true)
   setTimeout(() => {
     if (!e.classList.contains('on')) return; shut(); const s = snap()
-    if (a === 'Copy text') { remember('HARBOUR LIGHTS, est. 1924', 'folder'); return toast('Text copied. It’s in your clipboard', s) }
-    const [, b, x] = f.n.match(/(.*)(\..*)$/), out = { Convert: [b + '.' + (v || '').toLowerCase(), v === 'PNG' ? '9.8 MB' : '2.1 MB'], Resize: [`${b} ${v}${x}`, { '75%': '2.6 MB', '50%': '1.3 MB', '25%': '0.4 MB' }[v]], 'Remove background': [b + ' cutout.png', '1.8 MB'], Trim: [b + ' trimmed' + x, Math.round(v * 2.9) + ' MB'], Compress: [b + ' small.mp4', v], 'Make a GIF': [b + '.gif', { Small: '3 MB', Medium: '8 MB', Large: '19 MB' }[v]], Combine: [b + ' combined.pdf', '11 MB'], Shrink: [b + ' small.pdf', { Best: '4.1 MB', Balanced: '2.6 MB', Smallest: '1.2 MB' }[v]], 'Add password': [b + ' locked.pdf', f.s] }[a]
-    let n = out[0], i = 2; while (S.files.some(q => q.n === n)) n = out[0].replace(/(\.[^.]*)$/, ` ${i++}$1`)
-    S.files.push({ n, k: a === 'Make a GIF' ? 'photo' : f.k, s: out[1], cut: a === 'Remove background' || f.cut }); picked = n; files(n); toast(`Saved ${n}, ${out[1]}`, s)
+    if (a === 'Copy text') { if (f.k === 'pdf') { remember('A walk through the Old Town', 'folder'); return toast('Text copied. It’s in your clipboard', s) } remember('HARBOUR LIGHTS, est. 1924', 'folder'); return toast('Text copied. It’s in your clipboard', s) }
+    const [, b, x] = f.n.match(/(.*)(\..*)$/), out = { Convert: [b + '.' + (v || '').toLowerCase(), v === 'PNG' ? '9.8 MB' : '2.1 MB'], Resize: [`${b} ${v}${x}`, { '75%': '2.6 MB', '50%': '1.3 MB', '25%': '0.4 MB' }[v]], 'Remove background': [b + ' cutout.png', '1.8 MB'], Trim: [b + ' trimmed' + x, Math.round(v * 2.9) + ' MB'], Compress: [b + ' small.mp4', v], 'Make a GIF': [b + '.gif', { Small: '3 MB', Medium: '8 MB', Large: '19 MB' }[v]], Combine: [b + ' combined.pdf', '11 MB'], Shrink: [b + ' small' + (f.k === 'pdf' ? '.pdf' : '.jpg'), { Best: '4.1 MB', Balanced: '2.6 MB', Smallest: '1.2 MB' }[v]],
+      Crop: [b + ' cropped' + x, '2.4 MB'], 'Hide details': [b + ' to share' + x, '4.1 MB'], 'Make a PDF': [b + '.pdf', '1.1 MB', 'pdf'], Speed: [b + (v === '0.5×' ? ' slow' : ' fast') + x, '84 MB'], 'Convert video': [b + '.mp4', '86 MB'], 'Save a picture': [b + ' picture.png', '3.8 MB', 'photo'], 'Just the sound': [b + '.m4a', '2.9 MB', 'sound'], 'Remove sound': [b + ' silent' + x, '83 MB'],
+      'Pick pages': [b + ' pages.pdf', '3.2 MB'], Split: [b + ' pages', '7.6 MB', 'folder'], Rotate: [b + ' turned.pdf', f.s], 'Make pictures': [b + ' pictures', '12 MB', 'folder'], 'Add password': [b + ' locked.pdf', f.s] }[a]
+    let n = out[0], i = 2; while (S.files.some(q => q.n === n)) n = out[0].replace(/(\.[^.]*)?$/, ` ${i++}$1`)
+    S.files.push({ n, k: a === 'Make a GIF' ? 'photo' : out[2] || f.k, s: out[1], cut: a === 'Remove background' || f.cut }); picked = n; files(n); toast(`Saved ${n}, ${out[1]}`, s)
   }, 700)
 }
 
@@ -467,7 +476,7 @@ const STEPS = [
   ['edit', 'Edit a file', 'Point at Harbour.jpg on the desktop and <kbd>press Shift twice</kbd>.', home]
 ]
 let step = 0, small = false; const ok = new Set()
-function did(k) { if (ok.has(k)) return; ok.add(k); guide() }
+function did(k) { if (ok.has(k)) return; ok.add(k); guide(); if (parent !== window) parent.postMessage({ did: k }, '*') }
 function guide() {
   const g = $('.g'), [k, t, p] = STEPS[step], last = step === STEPS.length - 1, dark = !document.documentElement.classList.contains('light'); g.classList.toggle('did', ok.has(k)); g.classList.toggle('min', small)
   g.innerHTML = `<div class="hd"><small>Try it, ${step + 1} of ${STEPS.length}</small><span><button data-t>${dark ? 'Light' : 'Dark'} mode</button> <button data-h>${small ? 'Show' : 'Hide'}</button></span></div><strong>${ok.has(k) ? icon('tick') : ''}${t}</strong><p>${p}</p><div class="nv"><div class="dots">${STEPS.map(([n, l], i) => `<button data-i="${i}" class="${ok.has(n) ? 'ok' : ''} ${i === step ? 'on' : ''}" aria-label="${l}" title="${l}"></button>`).join('')}</div><button class="nx">${last ? 'Start again' : 'Next'}</button></div>`
@@ -480,4 +489,6 @@ const clock = () => $('time').textContent = new Date().toLocaleString('en-GB', {
 clock(); setInterval(clock, 10000)
 if (matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.classList.add('light')
 home(); guide()
+/* On the website, the list beside the demo chooses what to try. */
+addEventListener('message', e => { const i = e.source === parent ? STEPS.findIndex(s => s[0] === e.data?.go) : -1; if (i >= 0) { small = false; go(i) } })
 addEventListener('resize', () => { for (const g in S.g) { S.g[g].restore = null; keepGroup(g) } for (const id in S.w) if (!G(id)) keepIn(S.w[id].f); shut(); render(false); files() })
