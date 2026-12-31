@@ -118,16 +118,20 @@
 </section>
 
 <section class="get" id="get">
-  <div class="wrap cols">
-    <div class="side"><h2>Get Joindow</h2><p>It’s free, and there’s no ready-made download yet. Three commands build it on your Mac.</p>
-      <p class="go"><a class="btn solid" href="https://github.com/thanhphuchuynh/joindow">See it on GitHub</a></p></div>
-    <div class="term">
-      <div class="bar"><i class="lights"></i><span>Terminal</span><button id="copy" type="button">Copy</button></div>
+  <div class="wrap install">
+    <img src="icon.svg" width="96" height="96" alt="">
+    <h2>Get Joindow</h2>
+    <p>Free and open source for macOS 14 or later.</p>
+    <p class="go"><a class="btn solid wide" href="#try">Try the demo</a><a class="btn" href="https://github.com/thanhphuchuynh/joindow">View on GitHub</a></p>
+    <details class="term">
+      <summary>Build from source</summary>
+      <p>Until the first release, you’ll need to build Joindow on your Mac. In Terminal, run <code>xcode-select --install</code> if you need Apple’s Command Line Tools. Then paste these commands:</p>
+      <div class="bar"><i class="lights"></i><span>Terminal</span><button id="copy" type="button" aria-live="polite">Copy</button></div>
       <pre id="lines"><code>git clone https://github.com/thanhphuchuynh/joindow.git
 ./joindow/macos/build.sh
 open joindow/macos/dist/Joindow.app</code></pre>
-      <p>You need macOS 14 or later and Apple’s command line tools. If they’re missing, run <code>xcode-select --install</code> first. Then allow Joindow in System Settings, under Privacy &amp; Security.</p>
-    </div>
+      <p>To let Joindow move windows, enable it in System Settings → Privacy &amp; Security → Accessibility.</p>
+    </details>
   </div>
   <footer class="wrap"><span>Open source under the MIT licence</span><a href="#main">Back to the top</a></footer>
 </section>
