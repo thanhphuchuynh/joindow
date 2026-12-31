@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Choose an icon</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;font:14px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#17181c;background:#eef1f7;padding:44px 32px 48px}
+main{max-width:1120px;margin:0 auto}
+h1{font-size:28px;letter-spacing:-.02em;margin-bottom:28px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+article{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 1px 2px #0001,0 12px 34px #1c2a5a14}
+.top{height:252px;display:grid;place-items:center;background:linear-gradient(160deg,#5f9be6,#8fc3f5 45%,#f3b7a4)}
+.top img{width:212px;height:212px}
+.in{padding:18px 20px 20px}
+h2{font-size:18px}.in>p{color:#5a5e6a;min-height:42px;margin:2px 0 16px}
+h3{font-size:12px;font-weight:600;color:#5a5e6a;margin-bottom:8px}
+.sizes{display:flex;align-items:end;gap:16px;border-radius:14px;padding:12px 16px;margin-bottom:8px;background:#f1f3f8}.sizes.d{background:#1d1f27}
+.set{display:flex;align-items:center;gap:10px;border-radius:12px;background:#f1f3f8;padding:9px 12px;margin-top:16px;font-weight:500}.set img{width:32px;height:32px}
+.sw{margin-left:auto;width:38px;height:22px;border-radius:11px;background:#0a6cf5;position:relative}.sw::after{content:"";position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+.mb{margin-top:24px;border-radius:14px;height:44px;padding:0 20px;color:#fff;background:linear-gradient(90deg,#20408f,#4a80cf);display:flex;align-items:center;gap:18px;font-weight:500}.mb b{flex:1}.mb svg{height:20px;width:auto}
+@media (max-width:860px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<h1>Choose an icon for Joindow</h1>
+<div class="row"></div>
+<div class="mb"><b>In the menu bar, the same shape in one colour</b>
+<svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" role="img" aria-label="Menu bar icon"><path d="M4 1.500h5A2.500 2.500 0 0 1 11.500 4v1.200c0 1.200.5 1.800 1.300 1.800s1.200-.4 1.200-1.200A2.300 2.300 0 0 1 16.300 3.500h4A2.300 2.300 0 0 1 22.600 5.800v6.400a2.300 2.300 0 0 1-2.300 2.300h-4A2.300 2.300 0 0 1 14 12.200c0-.8-.4-1.200-1.200-1.200s-1.300.6-1.300 1.800V14A2.500 2.500 0 0 1 9 16.500H4A2.500 2.500 0 0 1 1.500 14V4A2.500 2.500 0 0 1 4 1.500z"/></svg><span>Thu 31 Dec 14:00</span></div>
+</main>
+<script>
+document.querySelector('.row').innerHTML=[['a','A. Light','Colourful glass on white. Hard to see when it’s very small.'],['b','B. Glass on blue','Two windows joined by glass, which is what the app does.'],['c','C. Overlap','Two sheets of coloured glass. The clearest when it’s very small.']].map(([k,n,t])=>`<article><div class="top"><img src="icons/${k}.svg" alt="Icon ${n}"></div><div class="in"><h2>${n}</h2><p>${t}</p><h3>Smaller sizes</h3>${['',' d'].map(c=>`<div class="sizes${c}">${[72,48,32,16].map(s=>`<img src="icons/${k}.svg" width="${s}" height="${s}" alt="">`).join('')}</div>`).join('')}<div class="set"><img src="icons/${k}.svg" alt="">Joindow<span class="sw"></span></div></div></article>`).join('')
+</script></body></html>

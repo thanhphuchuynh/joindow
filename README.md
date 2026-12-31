@@ -1,0 +1,80 @@
+# Joindow
+
+Joins windows into one, and a few quick things for what's under your pointer. For macOS 14 or later. Open source, MIT.
+
+**Join windows:** hold ⇧ and drag a window beside another. Glass reaches between them. When it connects, let go and they're one large window. A normal drag never joins.
+
+- Move them by any title bar or the glass around them. Pull a gap to resize the windows beside it, or the outer edge to resize them all.
+- Point at the top of the group for its controls: minimise, fill the screen, layout, save, separate.
+- ⇧ drag a window onto another in the group to swap them, or outside to take it out.
+- The group is one item in the Dock when minimised. Click it to bring them all back. Minimising just one window takes that one out.
+- Saved groups open again from the menu bar, starting apps that are closed.
+- Open groups come back by themselves after Joindow or your Mac restarts, as long as their windows are open again. Turn on Open at login for that. You can turn it off in Settings, under Windows.
+
+**See an app's windows:** hold ⇧ and point at it in the Dock. Click a window to bring it forward, or close it from its corner. The pictures are optional and need Screen Recording.
+
+**Clipboard:** press ⇧ twice anywhere to see what you copied. Type to search, ↑↓ to choose, ↩ to paste. Pin what you use often. Passwords that apps mark as private are never kept. In Settings you choose how much it keeps and for how long, whether pictures and files count, which apps it ignores, and whether choosing an item pastes it.
+
+**Edit a file:** press ⇧ twice with the pointer on it in Finder.
+
+- Photos: convert, shrink, resize, crop, remove background, hide details (where and when it was taken, and faces), copy text, make a PDF
+- Videos: trim, compress under a size, make a GIF, change speed, convert, save one moment as a picture, keep just the sound, remove the sound
+- PDFs: combine, shrink, pick pages, split, rotate, copy text (scans too), make pictures, add a password
+
+Blurring faces finds most of them, not always all, so look at the copy before you share it.
+
+Every edit saves a new copy next to the original. Undo moves that copy to the Trash. Nothing leaves your Mac. The clipboard history and your groups are in `~/Library/Application Support/Joindow`, readable only by you.
+
+**Shortcuts:** change any of these in Settings, under Shortcuts. Press keys together, or tap ⇧, ⌃, ⌥ or ⌘ twice. You can also add keys to minimise the group you're in, fill the screen, go to the next layout or separate it, and choose which key to hold for joining and for the Dock.
+
+## Build
+
+Needs Apple's command line tools (`xcode-select --install`), not Xcode.
+
+```sh
+./macos/build.sh
+open macos/dist/Joindow.app
+```
+
+Then allow Joindow under System Settings → Privacy & Security, in the Accessibility section (newer versions of macOS use another name). It uses this to move windows, see which file is under the pointer and notice the shortcut.
+
+Builds are signed ad hoc by default, so macOS may ask for that permission again after each rebuild. Set `JOINDOW_SIGN_ID` to a signing identity to avoid it. While developing you can use `JOINDOW_DEV=1 ./macos/build.sh` instead, but don't share that build: any app claiming the same bundle id would get the permission too.
+
+If Joindow doesn't recognise a file, `$TMPDIR/Joindow-lookup.txt` shows what Finder reported for the last try, without file names.
+
+## Test
+
+```sh
+cd macos && swift run JoindowCheck
+```
+
+`open -n macos/dist/Joindow.app --args --fit-test <pid> [pid]` runs the window code on a test app's three windows and writes `$TMPDIR/Joindow-fit-test.txt`. It closes and reopens that app, so don't point it at one you're using.
+
+`--clip-test` runs only the clipboard's part, without any windows, and writes `$TMPDIR/Joindow-clip-test.txt`.
+
+`--real-test <pid>` does the same with the real mouse and keyboard. It waits until nobody is using the Mac, and stops if you move the mouse.
+
+`--card-test <pid> <folder>` opens every card and saves pictures of them. `--menu-test` does that for the menu bar card and Settings.
+
+`--edit-test <folder>` uses every edit on Photo.heic, Clip.mov and Pages.pdf in that folder, through the same code as the card.
+
+`--perf-test <pid>` measures how much of the processor Joindow uses with no group, a group on screen and a group in the Dock, and writes `$TMPDIR/Joindow-perf.txt`.
+
+Tests use the second screen when there is one.
+
+## Layout
+
+- `macos/Sources/JoindowCore`: layouts, clipboard history and file edits, no UI
+- `macos/Sources/Joindow`: the menu bar app
+- `macos/Sources/JoindowCheck`: checks for all of that, using generated files
+- `mockup/`: clickable HTML design of the app. Open `mockup/index.html`. Earlier versions are in `mockup/old/`
+
+## Good to know
+
+- macOS gives each minimised window its own place in the Dock. To have one for a group, Joindow minimises a picture of it while the real windows wait just past the edge of the screen. If Joindow crashes or is forced to quit, a small helper puts them back.
+- Windows that can't be resized can't join.
+- After a restart of the Mac, a window is recognised by its title or file, or because it's its app's only one. A group still waits five minutes for windows that aren't open yet. If you moved a window while Joindow was closed, it stays out of its group.
+
+## Planned
+
+Windows and Linux.

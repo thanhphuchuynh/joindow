@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Mor: new features</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ease:cubic-bezier(.2,1.15,.3,1)}
+body{height:100vh;overflow:hidden;font:13px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;color:#f5f5f7;user-select:none;-webkit-user-select:none;
+background:radial-gradient(90% 80% at 15% 15%,#f3a77b,transparent 60%),radial-gradient(80% 90% at 85% 20%,#7f8cf2,transparent 60%),radial-gradient(90% 90% at 70% 100%,#1fa3b8,transparent 65%),#8b5f9e}
+button,input{font:inherit;color:inherit;border:0;background:none}button{cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.glass{background:rgba(40,40,60,.28);backdrop-filter:blur(28px) saturate(1.7);-webkit-backdrop-filter:blur(28px) saturate(1.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),0 16px 46px rgba(0,0,0,.32)}
+.pop{position:fixed;z-index:850;border-radius:24px;padding:14px;opacity:0;scale:.3;pointer-events:none;transition:opacity .16s,scale .34s var(--ease)}
+.pop.on{opacity:1;scale:1;pointer-events:auto}
+#menu{position:fixed;inset:0 0 auto;height:32px;z-index:900;display:flex;align-items:center;padding:0 12px;gap:4px;background:#0002;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+#menu b{margin-right:auto;font-weight:600}#menu time{margin-left:6px;font-weight:500}
+.mi{width:30px;height:26px;border-radius:8px;font-size:14px;display:grid;place-items:center;touch-action:none}.mi:hover,.mi.on{background:#fff4}
+.mi svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tabs{position:fixed;top:44px;left:50%;translate:-50% 0;z-index:800;display:flex;gap:3px;padding:4px;border-radius:99px;white-space:nowrap}
+#tabs button{padding:7px 15px;border-radius:99px;font-weight:500}#tabs button[aria-selected=true]{background:#fff;color:#1d1d1f}
+#hint{position:fixed;top:94px;left:50%;translate:-50% 0;z-index:790;font-size:15px;font-weight:500;text-align:center;width:92vw;text-shadow:0 1px 5px #0009}
+#plate{position:absolute;border-radius:24px;z-index:10}
+.win{position:absolute;border-radius:16px;overflow:hidden;background:#1e1e20;z-index:20;box-shadow:0 0 0 .5px #0008;touch-action:none}
+.win,#plate{transition:left .38s var(--ease),top .38s var(--ease),width .38s var(--ease),height .38s var(--ease),opacity .25s,scale .35s var(--ease)}
+.now .win,.now #plate{transition:opacity .25s,scale .35s}
+.win.off,#plate.off{opacity:0;scale:.2;pointer-events:none}
+.win.lift{z-index:60;transition:opacity .2s,scale .2s;scale:.4;opacity:.95;box-shadow:0 24px 60px #000a;pointer-events:none}
+.win.target::after{content:"Swap";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 3px #3d9bff;background:#0a6cf566;display:grid;place-items:start center;padding-top:8px;font-size:17px;font-weight:600}
+.bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#2b2b2e;font-weight:600;font-size:12.5px}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bar i+i{background:#febc2e}.bar i+i+i{background:#28c840}.bar span{margin-left:8px;opacity:.85}
+.body{padding:18px;line-height:1.6;opacity:.88}.body h2{font-size:17px;margin-bottom:6px}
+#ctl{position:absolute;z-index:70;display:flex;align-items:center;gap:8px;padding:0 9px;height:36px;border-radius:99px;opacity:0;scale:.6;pointer-events:none;transition:opacity .18s,scale .25s var(--ease)}
+#ctl.on{opacity:1;scale:1;pointer-events:auto}#ctl i{width:46px;height:5px;border-radius:5px;background:#fffa;margin:0 6px}
+.chip{height:26px;padding:0 13px;border-radius:99px;background:#0000004d;font-weight:500;font-size:12px}.chip:hover{background:#00000085}.chip.blue{background:#0a6cf5}.chip.blue:hover{background:#2b83ff}
+.pics{display:flex;gap:8px;justify-content:center}.pic{width:104px;padding:8px;border-radius:14px;text-align:center;font-size:11px;font-weight:500}.pic:hover,.pic.on{background:#fff3}
+.map{position:relative;height:58px;margin-bottom:7px}.map span{position:absolute;border-radius:6px;background:#ffffff40;display:grid;place-items:center;font-size:13px;line-height:1;border:1.5px solid transparent;background-clip:padding-box}.pic.on .map span,.pic:hover .map span{background-color:#0a6cf5cc}
+.saved{display:flex;align-items:center;gap:14px;width:270px;padding:8px 10px;border-radius:14px;text-align:left}.saved:hover{background:#fff3}.saved .map{width:84px;height:50px;margin:0;flex:none}.saved strong{display:block;font-size:14px}.saved small{opacity:.85}
+.row{display:flex;align-items:center}.del{width:26px;height:26px;border-radius:50%;opacity:.75}.del:hover{background:#fff4;opacity:1}
+.pop h3{font-size:13px;margin:0 8px 8px}
+.pop input{background:#0000004d;border-radius:10px;padding:8px 11px;width:190px;user-select:text;-webkit-user-select:text}
+#dock{position:fixed;bottom:12px;left:50%;translate:-50% 0;display:flex;gap:10px;padding:9px;border-radius:24px;z-index:700}#dock span{width:46px;height:46px;border-radius:12px;font-size:24px;background:#fff3;display:grid;place-items:center}
+#toast{position:fixed;bottom:98px;left:50%;translate:-50% 0;z-index:950;border-radius:99px;padding:9px 10px 9px 18px;display:flex;gap:14px;align-items:center;font-weight:500;opacity:0;scale:.7;pointer-events:none;transition:.25s var(--ease);white-space:nowrap}#toast.on{opacity:1;scale:1;pointer-events:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div id="menu"><b>Desktop</b><button class="mi" id="mor" aria-label="Mor saved groups"><svg viewBox="0 0 16 16"><rect x="1.5" y="3" width="6" height="10" rx="2"/><rect x="9.5" y="3" width="5" height="10" rx="2"/></svg></button><time>Thu 9:41</time></div>
+<div id="tabs" class="glass" role="tablist"></div><div id="hint" aria-live="polite"></div>
+<div id="plate" class="glass"></div><div id="ctl" class="glass"><button class="chip" id="layB">Layout</button><i></i><button class="chip" id="saveB">Save</button></div>
+<div id="desk"></div><div id="clip" class="glass pop"></div><div id="lay" class="glass pop"></div><div id="save" class="glass pop"></div><div id="list" class="glass pop"></div>
+<div id="dock" class="glass"><span>📝</span><span>🧭</span><span>🎵</span><span>✉️</span></div>
+<div id="toast" class="glass"><span></span><button class="chip">Undo</button></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],B=document.body
+const el=(tag,cls,html='')=>{const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e}
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const say=t=>$('#hint').textContent=t
+let undo=null,tt
+function toast(t,f){$('#toast span').textContent=t;undo=f;$('#toast button').hidden=!f;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),5000)}
+$('#toast button').onclick=()=>{$('#toast').classList.remove('on');undo&&undo()}
+const hit=(e,x,y)=>{if(!e||e.hidden)return false;const r=e.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
+let stopDrag=null
+/* One drag at a time. Shift can be pressed or let go at any moment. */
+function track(e,move,up){e.preventDefault();let x=e.clientX,y=e.clientY,sh=e.shiftKey;const m=v=>{x=v.clientX;y=v.clientY;sh=v.shiftKey;move(x,y,sh)},k=v=>{if(v.key==='Shift'){sh=v.type==='keydown';move(x,y,sh)}if(v.key==='Escape')end(true)}
+ const end=c=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u);removeEventListener('pointercancel',cn);removeEventListener('keydown',k);removeEventListener('keyup',k);stopDrag=null;up(x,y,sh,c)},u=()=>end(false),cn=()=>end(true)
+ addEventListener('pointermove',m);addEventListener('pointerup',u);addEventListener('pointercancel',cn);addEventListener('keydown',k);addEventListener('keyup',k);stopDrag=()=>end(true)}
+const pops=['#lay','#save','#list','#clip'],shut=(...keep)=>pops.forEach(p=>{if(!keep.includes(p))$(p).classList.remove('on')})
+function open(p,x,y,origin){const e=$(p);shut(p);e.classList.add('on');e.style.transformOrigin=origin||'50% 0';e.style.left=Math.max(12,Math.min(innerWidth-e.offsetWidth-12,x-e.offsetWidth/2))+'px';e.style.top=y+'px'}
+addEventListener('pointerdown',e=>{if(!e.target.closest('.pop,#ctl,#mor'))shut()})
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()})
+
+/* ---------- windows and groups ---------- */
+const APPS=[['Notes','📝','<h2>Trip plan</h2>Book the hotel<br>Pack the camera'],['Browser','🧭','<h2>Places to visit</h2>Old Town, the river walk and the night market.'],['Music','🎵','<h2>Now playing</h2>Evening Drive'],['Mail','✉️','<h2>Inbox</h2>Anna: Tickets are ready<br>Ben: See you on Friday']]
+const T=1/3,LAY={'Halves':[[0,0,.5,1],[.5,0,.5,1]],'Wide and narrow':[[0,0,.66,1],[.66,0,.34,1]],'Top and bottom':[[0,0,1,.5],[0,.5,1,.5]],'One large':[[0,0,.6,1],[.6,0,.4,.5],[.6,.5,.4,.5]],'Columns':[[0,0,T,1],[T,0,T,1],[2*T,0,T,1]],'Rows':[[0,0,1,T],[0,T,1,T],[0,2*T,1,T]],'Four corners':[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.5,.5],[.5,.5,.5,.5]],'One large, three small':[[0,0,.6,1],[.6,0,.4,T],[.6,T,.4,T],[.6,2*T,.4,T]]}
+const wins=APPS.map(([n,i,b],k)=>{const e=el('div','win off',`<div class="bar"><i></i><i></i><i></i><span>${n}</span></div><div class="body">${b}</div>`);B.append(e);e.querySelector('.bar').onpointerdown=v=>winDrag(v,k);return e})
+let G={ids:[],lay:'Halves',x:0,y:0,w:0,h:0},saved=[{name:'Work',ids:[3,1,0],lay:'One large'},{name:'Relax',ids:[2,1],lay:'Wide and narrow'}]
+const map=(lay,ids)=>'<div class="map">'+LAY[lay].map(([x,y,w,h],i)=>`<span style="left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%">${APPS[ids[i]][1]}</span>`).join('')+'</div>'
+function size(){G.w=Math.min(900,innerWidth*.72);G.h=Math.min(430,innerHeight-346);G.x=(innerWidth-G.w)/2;G.y=196}
+function draw(now){B.classList.toggle('now',!!now);const s=e=>e.style;$('#plate').classList.toggle('off',!G.ids.length)
+ wins.forEach((e,k)=>{const i=G.ids.indexOf(k);e.classList.toggle('off',i<0);if(i<0)return;const [x,y,w,h]=LAY[G.lay][i],W=G.w+8,H=G.h+8;s(e).left=G.x+x*W+'px';s(e).top=G.y+y*H+'px';s(e).width=w*W-8+'px';s(e).height=h*H-8+'px'})
+ const p=$('#plate');s(p).left=G.x-8+'px';s(p).top=G.y-8+'px';s(p).width=G.w+16+'px';s(p).height=G.h+16+'px';const c=$('#ctl');s(c).left=G.x+G.w/2-c.offsetWidth/2+'px';s(c).top=G.y-50+'px'}
+function winDrag(e,k){if(e.button)return;const s={x:G.x,y:G.y},o={x:e.clientX,y:e.clientY},w=wins[k],r=w.getBoundingClientRect();let to=null,lifted=false
+ track(e,(x,y,sh)=>{if(sh){if(!lifted){lifted=true;w.classList.add('lift');w.style.transformOrigin=(o.x-r.left)+'px '+(o.y-r.top)+'px'}w.style.left=r.left+x-o.x+'px';w.style.top=r.top+y-o.y+'px';to=G.ids.find(i=>i!==k&&hit(wins[i],x,y))??null;wins.forEach((v,i)=>v.classList.toggle('target',i===to));say(to===null?'Drop it on another window to swap them':'Let go to swap '+APPS[k][0]+' and '+APPS[to][0])}
+  else if(lifted){lifted=false;to=null;w.classList.remove('lift');wins.forEach(v=>v.classList.remove('target'));draw()}
+  else{G.x=s.x+x-o.x;G.y=s.y+y-o.y;draw(true)}},(x,y,sh,cancel)=>{wins.forEach(v=>v.classList.remove('target','lift'));if(cancel){G.x=s.x;G.y=s.y}
+  else if(lifted&&to!==null){const a=G.ids.indexOf(k),b=G.ids.indexOf(to),was=[...G.ids];G.ids[a]=to;G.ids[b]=k;toast('Swapped '+APPS[k][0]+' and '+APPS[to][0],()=>{G.ids=was;draw()})}
+  G.x=Math.max(10,Math.min(G.x,innerWidth-G.w-10));G.y=Math.max(140,Math.min(G.y,innerHeight-G.h-20));draw();say(TABS[tab][1])})}
+let hideC;addEventListener('pointermove',e=>{const on=G.ids.length&&!stopDrag&&(e.clientX>G.x-8&&e.clientX<G.x+G.w+8&&e.clientY>G.y-70&&e.clientY<G.y+40||pops.slice(0,2).some(p=>$(p).classList.contains('on')));clearTimeout(hideC);if(on)$('#ctl').classList.add('on');else hideC=setTimeout(()=>$('#ctl').classList.remove('on'),160)})
+$('#ctl').onfocusin=()=>$('#ctl').classList.add('on')
+const under=id=>{const r=$(id).getBoundingClientRect();return[r.left+r.width/2,r.bottom+12]}
+$('#layB').onclick=()=>{const p=$('#lay');p.innerHTML='<div class="pics"></div>';for(const l in LAY)if(LAY[l].length===G.ids.length){const b=el('button','pic'+(l===G.lay?' on':''),map(l,G.ids)+l);b.onclick=()=>{G.lay=l;p.querySelectorAll('.pic').forEach(x=>x.classList.toggle('on',x===b));draw()};p.firstChild.append(b)}open('#lay',...under('#layB'))}
+$('#saveB').onclick=()=>{const p=$('#save');p.innerHTML='<form class="row" style="gap:8px"><input aria-label="Group name" maxlength="24"><button class="chip blue">Save</button></form>';const i=p.querySelector('input');i.value=G.ids.map(k=>APPS[k][0]).join(' + ').slice(0,24);p.querySelector('form').onsubmit=e=>{e.preventDefault();const g={name:i.value.trim()||'My group',ids:[...G.ids],lay:G.lay};saved.push(g);shut();toast('Saved “'+g.name+'”',()=>{saved=saved.filter(x=>x!==g)});const m=$('#mor');m.classList.add('on');setTimeout(()=>m.classList.remove('on'),900);say('Click the Mor icon at the top right to open it any time.')};open('#save',...under('#saveB'));i.focus();i.select()}
+function list(){const p=$('#list');p.innerHTML='<h3>Saved groups</h3>'+(saved.length?'':'<p style="padding:8px;width:270px">Nothing saved yet. Point at the top of a group and click Save.</p>');saved.forEach(g=>{const r=el('div','row'),b=el('button','saved',map(g.lay,g.ids)+`<span><strong>${esc(g.name)}</strong><small>${g.ids.map(k=>APPS[k][0]).join(', ')}</small></span>`),d=el('button','del','✕');d.setAttribute('aria-label','Delete '+g.name);d.onclick=()=>{const at=saved.indexOf(g);saved.splice(at,1);list();toast('Deleted “'+g.name+'”',()=>{saved.splice(at,0,g);if(p.classList.contains('on'))list()})}
+ b.onclick=()=>{shut();G.ids=[];draw();setTimeout(()=>{size();G.ids=[...g.ids];G.lay=g.lay;draw();say('“'+g.name+'” is open. Every window went back to its place.')},260)};r.append(b,d);p.append(r)});const r=$('#mor').getBoundingClientRect();open('#list',r.left,40,'85% 0')}
+$('#mor').onclick=()=>$('#list').classList.contains('on')?shut():(tab==='groups'||go('groups'),list())
+
+/* ---------- clipboard ---------- */
+const SRC={'📝':'Notes','🧭':'Browser','🎨':'Colours','📸':'Screenshot','📁':'Finder'}
+const first=()=>[{t:'See you at 9:30 by the station',a:'📝',w:'2 min ago'},{t:'https://example.com/old-town-walk',a:'🧭',w:'8 min ago'},{t:'Screenshot',a:'📸',w:'12 min ago',img:1},{t:'#E8707A',a:'🎨',w:'25 min ago',col:'#E8707A'},{t:'Report.pdf',a:'📁',w:'1 hour ago'},{t:'12 River Street, Old Town',a:'📝',w:'Yesterday',pin:1}]
+let items=first(),sel=0,mouse=[innerWidth/2,innerHeight/2]
+addEventListener('pointermove',e=>mouse=[e.clientX,e.clientY])
+function desk(){const d=$('#desk'),w=Math.min(380,innerWidth*.36),h=Math.min(330,innerHeight-300),x=innerWidth/2-w-12;d.innerHTML='';const a=el('div','win',`<div class="bar"><i></i><i></i><i></i><span>Notes</span></div><div class="body" style="padding-top:12px">Click something to copy it</div>`),b=el('div','win','<div class="bar"><i></i><i></i><i></i><span>New message</span></div><textarea id="msg" aria-label="Message" placeholder="Click here, then press Shift twice"></textarea>');
+ [[a,x],[b,innerWidth/2+12]].forEach(([e,l])=>{e.style.cssText=`left:${l}px;top:170px;width:${w}px;height:${h}px`;d.append(e)})
+ for(const [t,a2,o] of [['Gate opens at 18:45','📝'],['Anna’s number: 555 0142','📝'],['Beach photo','📸',{img:1}],['Password: ••••••••','🔑',{secret:1}]]){const c=el('button','copy',`<span class="em">${a2}</span>${t}`);c.onclick=()=>{c.classList.add('done');setTimeout(()=>c.classList.remove('done'),350);if(o?.secret)return say('Passwords are never saved in the history.');items=items.filter(i=>i.t!==t||i.pin);if(!items.some(i=>i.t===t))items.unshift({t,a:a2,w:'Just now',...o});say('Copied. Press Shift twice to see everything you copied.')};a.querySelector('.body').append(c)}}
+const PIN='<svg viewBox="0 0 16 16"><path d="M5.5 2h5l-.7 4.5L12 9H4l2.2-2.5zM8 9v5"/></svg>',BIN='<svg viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></svg>'
+const found=()=>{const q=($('#clip input')?.value||'').trim().toLowerCase();return[...items.filter(i=>i.pin),...items.filter(i=>!i.pin)].filter(i=>(i.t+' '+(SRC[i.a]||'')).toLowerCase().includes(q))}
+function clipOpen(){const p=$('#clip');if(p.classList.contains('on'))return clipShut();sel=0;p.innerHTML='<input aria-label="Search what you copied" placeholder="Search what you copied" autocomplete="off"><div class="l" role="listbox"></div><div class="f"><span>↑ ↓ choose &nbsp; ↩ paste</span><button class="chip">Clear</button></div>'
+ const i=p.querySelector('input');i.oninput=()=>{sel=0;rows()};i.onkeydown=e=>{const n=found().length;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:n-1))%Math.max(1,n);rows(true)}if(e.key==='Enter'){e.preventDefault();const it=found()[sel];it&&paste(it)}}
+ p.querySelector('.f button').onclick=()=>{const was=items;items=items.filter(v=>v.pin);rows();i.focus();toast('History cleared. Pinned items stay',()=>{items=was;p.classList.contains('on')&&rows()})}
+ rows();const h=p.offsetHeight,y=Math.max(40,Math.min(mouse[1]+14,innerHeight-h-12)),below=y>mouse[1];open('#clip',mouse[0],y,below?'50% 0':'50% 50%');i.focus();say('Type to search, or click one to paste it.')}
+function clipShut(){$('#clip').classList.remove('on');$('#msg')?.focus()}
+function rows(scroll){const l=$('#clip .l'),f=found();sel=Math.max(0,Math.min(sel,f.length-1));l.innerHTML=f.length?'':'<div class="no">Nothing found</div>'
+ f.forEach((it,n)=>{const c=el('div','c'+(n===sel?' sel':'')+(it.pin?' pin':''),`<span class="k"${it.col?` style="background:${it.col}"`:''}>${it.col?'':it.a}</span><div class="t">${it.img?'<div class="img"></div>':''}<div>${esc(it.t)}</div><small>${SRC[it.a]}, ${it.w.toLowerCase()}</small></div><span class="b"><button class="pn" aria-label="${it.pin?'Unpin':'Pin'}">${PIN}</button><button class="rm" aria-label="Delete">${BIN}</button></span>`);c.setAttribute('role','option');c.setAttribute('aria-selected',n===sel)
+  c.onpointermove=()=>{if(sel!==n){sel=n;l.querySelectorAll('.c').forEach((v,k)=>v.classList.toggle('sel',k===n))}};c.onclick=()=>paste(it)
+  c.querySelector('.pn').onclick=e=>{e.stopPropagation();it.pin=!it.pin;sel=found().indexOf(it);rows();$('#clip input').focus();say(it.pin?'Pinned. It stays at the top.':'Unpinned.')}
+  c.querySelector('.rm').onclick=e=>{e.stopPropagation();const was=[...items];items=items.filter(v=>v!==it);rows();$('#clip input').focus();toast('Deleted',()=>{items=was;$('#clip').classList.contains('on')&&rows()})};l.append(c)})
+ if(scroll)l.children[sel]?.scrollIntoView({block:'nearest'})}
+function paste(it){clipShut();const m=$('#msg'),t=it.img?'['+it.t+']':it.t;if(m){m.setRangeText(t,m.selectionStart,m.selectionEnd,'end');m.focus()}say('Pasted into your message.')}
+/* Shift twice, with nothing else pressed in between, so typing capitals never opens it. */
+let tap=0,clean=false
+addEventListener('keydown',e=>{if(e.key==='Shift'){if(!e.repeat)clean=true}else{clean=false;tap=0}},true)
+addEventListener('pointerdown',()=>{clean=false;tap=0},true)
+addEventListener('keyup',e=>{if(e.key!=='Shift'||!clean||tab!=='clip')return;const n=performance.now();if(n-tap<400){tap=0;clipOpen()}else tap=n},true)
+
+/* ---------- scenes ---------- */
+const TABS={groups:['Saved groups','Point at the top of the group and click Save. Open saved groups from the Mor icon, top right.'],swap:['Swap windows','Hold Shift and drag one title bar onto another window. Or point at the top and click Layout.'],clip:['Clipboard','Press Shift twice to see everything you copied. Click one to paste it.']}
+let tab='groups'
+function go(t){stopDrag&&stopDrag();tab=t;shut();$('#toast').classList.remove('on');$('#ctl').classList.remove('on');$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));say(TABS[t][1]);size();G.ids=t==='groups'?[0,1]:t==='swap'?[0,1,2]:[];G.lay=t==='swap'?'One large':'Halves';draw();items=first();if(t==='clip'){desk();$('#msg').focus()}else $('#desk').innerHTML=''}
+for(const t in TABS){const b=el('button','',TABS[t][0]);b.dataset.t=t;b.setAttribute('role','tab');b.onclick=()=>go(t);$('#tabs').append(b)}
+go(TABS[location.hash.slice(1)]?location.hash.slice(1):'groups');addEventListener('resize',()=>go(tab))
+</script></body></html>

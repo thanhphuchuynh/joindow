@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Joindow</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="wall" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="w0" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1b3f8f"/><stop offset=".5" stop-color="#4f8bd6"/><stop offset="1" stop-color="#f0a98a"/></linearGradient>
+    <linearGradient id="w1" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#ff8f6b"/><stop offset=".5" stop-color="#f0628a"/><stop offset="1" stop-color="#8d5bd8"/></linearGradient>
+    <linearGradient id="w2" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#2f5fd6"/><stop offset=".55" stop-color="#23a5c9"/><stop offset="1" stop-color="#6fe0c8"/></linearGradient>
+    <linearGradient id="w3" x1="0" y1="0" x2="1" y2=".3"><stop stop-color="#1a2a78"/><stop offset=".6" stop-color="#2148a8"/><stop offset="1" stop-color="#1b7fb0"/></linearGradient>
+    <linearGradient id="w4" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0c1440"/><stop offset="1" stop-color="#15306f"/></linearGradient>
+    <filter id="soft" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="far" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="46"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#w0)"/>
+  <ellipse cx="1180" cy="230" rx="420" ry="190" fill="#9fd2ff" opacity=".55" filter="url(#far)"/>
+  <path d="M-60 430C260 230 560 260 860 430s520 170 800-60V1060H-60z" fill="url(#w1)"/>
+  <path d="M-60 470C260 270 560 300 860 470s520 170 800-60v40c-280 230-500 220-800 60S260 310-60 510z" fill="#ffd9c4" opacity=".5" filter="url(#soft)"/>
+  <path d="M-60 700C220 470 520 470 820 610s560 150 840-90V1060H-60z" fill="url(#w2)"/>
+  <path d="M-60 712C220 482 520 482 820 622s560 150 840-90v26c-280 240-540 230-840 90S220 510-60 740z" fill="#d6fff4" opacity=".4" filter="url(#soft)"/>
+  <path d="M-60 850C260 650 640 690 960 790s480 60 700-70v340H-60z" fill="url(#w3)"/>
+  <path d="M-60 960C360 820 800 860 1160 920s360 20 500-40v180H-60z" fill="url(#w4)"/>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd54a"/><stop offset="1" stop-color="#f7b500"/></linearGradient>
+    <linearGradient id="a2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4cc3ff"/><stop offset="1" stop-color="#1265e8"/></linearGradient>
+    <linearGradient id="a3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff6b88"/><stop offset="1" stop-color="#ef2348"/></linearGradient>
+    <linearGradient id="a4" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5a7bff"/><stop offset="1" stop-color="#3a3fd8"/></linearGradient>
+    <linearGradient id="a5" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7fd0ff"/><stop offset="1" stop-color="#3a9bf0"/></linearGradient>
+    <linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#33518f"/><stop offset=".55" stop-color="#e98f7a"/><stop offset="1" stop-color="#ffd29a"/></linearGradient>
+    <linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b6d8f"/><stop offset="1" stop-color="#153b5e"/></linearGradient>
+    <linearGradient id="s3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a5a"/><stop offset=".5" stop-color="#e5447c"/><stop offset="1" stop-color="#3b2a86"/></linearGradient>
+    <clipPath id="lc" clipPathUnits="userSpaceOnUse"><rect/><rect/><path/></clipPath>
+    <filter id="rimf" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur in="SourceAlpha" stdDeviation=".6"/><feComponentTransfer result="e"><feFuncA type="linear" slope="6" intercept="-4.25"/></feComponentTransfer><feComposite in="SourceGraphic" in2="e" operator="out"/></filter>
+  </defs>
+  <symbol id="notes" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#fffdf6"/><path d="M0 15A15 15 0 0 1 15 0h34a15 15 0 0 1 15 15v5H0z" fill="url(#a1)"/><path d="M12 32h40M12 41h40M12 50h26" stroke="#c9c4b4" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="browser" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="url(#a2)"/><g fill="none" stroke="#fff" stroke-width="3.2"><circle cx="32" cy="32" r="18.5"/><ellipse cx="32" cy="32" rx="8" ry="18.5"/><path d="M14.5 26h35M14.5 38h35"/></g></symbol>
+  <symbol id="music" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="url(#a3)"/><path d="M26 43V19l20-4v23" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><ellipse cx="21" cy="44" rx="6.5" ry="5.2" fill="#fff"/><ellipse cx="41" cy="39" rx="6.5" ry="5.2" fill="#fff"/></symbol>
+  <symbol id="mail" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="url(#a4)"/><rect x="12" y="19" width="40" height="27" rx="5" fill="#fff"/><path d="m14 22 18 14 18-14" fill="none" stroke="#5566e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="folder" viewBox="0 0 64 64"><path d="M6 17a6 6 0 0 1 6-6h13l6 6h21a6 6 0 0 1 6 6v25a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="#2f86dd"/><path d="M6 26h52v22a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="url(#a5)"/></symbol>
+  <symbol id="boat" viewBox="0 0 400 260"><path d="M196 70v112h-74z" fill="#fff"/><path d="M206 92v90h58z" fill="#ffe3cf"/><path d="M104 192h192l-24 32H132z" fill="#c23b3b"/><path d="M108 200h184" stroke="#fff" stroke-width="4" opacity=".7"/></symbol>
+  <symbol id="harbour" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="url(#s1)"/><circle cx="292" cy="112" r="30" fill="#fff1cf"/><path d="M0 150c60-34 110-30 160-8s120 20 240-14v40H0z" fill="#6b4a7d" opacity=".75"/><rect y="164" width="400" height="96" fill="url(#s2)"/><path d="M250 178h84M262 192h60M274 206h36" stroke="#ffe0b0" stroke-width="4" stroke-linecap="round" opacity=".75"/><use href="#boat"/></symbol>
+  <symbol id="town" viewBox="0 0 560 220" preserveAspectRatio="xMidYMax slice"><rect width="560" height="220" fill="url(#s1)"/><circle cx="430" cy="90" r="26" fill="#fff1cf"/><g fill="#54406f"><path d="M0 130h60V96l26-22 26 22v124H0zM150 110h70v110h-70zM330 100l22-46 22 46v120h-44zM470 120h90v100h-90z"/></g><g fill="#30284f"><path d="M60 150h70v70H60zM112 220v-90l30-24 30 24v90zM200 220v-80h84v80zM284 220v-66l34-24 34 24v66zM374 220v-90h70v90zM440 220v-62h70v62z"/></g><g fill="#ffd58c"><path d="M74 166h12v16H74zM100 166h12v16h-12zM134 150h14v18h-14zM214 156h12v16h-12zM240 156h12v16h-12zM214 184h12v16h-12zM310 164h14v18h-14zM388 146h12v16h-12zM414 146h12v16h-12zM388 176h12v16h-12zM456 174h12v14h-12zM482 174h12v14h-12z"/></g></symbol>
+  <symbol id="cover" viewBox="0 0 150 150"><rect width="150" height="150" fill="url(#s3)"/><circle cx="75" cy="62" r="27" fill="#ffe0a8"/><path d="m0 116 48-26 40 18 62-30v72H0z" fill="#2a1f63"/><path d="M75 150 68 104h10l22 46z" fill="#ffe0a8" opacity=".7"/></symbol>
+  <symbol id="pdf" viewBox="0 0 96 120"><path d="M6 10a8 8 0 0 1 8-8h48l28 28v80a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#fff"/><path d="M62 2v20a8 8 0 0 0 8 8h20z" fill="#d9dce5"/><path d="M20 48h56M20 60h56M20 72h40" stroke="#c3c7d3" stroke-width="5" stroke-linecap="round"/><rect x="20" y="86" width="40" height="18" rx="5" fill="#e23d3d"/><text x="40" y="99.500" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="-apple-system,sans-serif">PDF</text></symbol>
+</svg>
+
+<div id="stage"></div>
+
+<header id="menu"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span class="sp"></span>
+  <span class="st"><button id="app" aria-label="Joindow" title="Joindow"><svg class="i" viewBox="0 0 24 18" style="width:21px"><path d="M4 1.500h5A2.500 2.500 0 0 1 11.500 4v1.200c0 1.200.5 1.800 1.300 1.800s1.200-.4 1.200-1.200A2.300 2.300 0 0 1 16.300 3.500h4A2.300 2.300 0 0 1 22.600 5.800v6.400a2.300 2.300 0 0 1-2.300 2.300h-4A2.300 2.300 0 0 1 14 12.200c0-.8-.4-1.200-1.200-1.200s-1.300.6-1.300 1.800V14A2.500 2.500 0 0 1 9 16.500H4A2.500 2.500 0 0 1 1.500 14V4A2.500 2.500 0 0 1 4 1.500z"/></svg></button>
+  <svg class="i" viewBox="0 0 16 16" aria-label="Wi-Fi"><path d="M1.500 6.500a9.500 9.500 0 0 1 13 0M4 9.200a5.800 5.800 0 0 1 8 0M8 12.300v.1"/></svg>
+  <svg class="i" viewBox="0 0 22 16" style="width:22px" aria-label="Battery"><rect x="1.500" y="4" width="16" height="8.500" rx="2.500"/><rect x="3.500" y="6" width="10" height="4.500" rx="1" fill="currentColor" stroke="none"/><path d="M20 7v2.500"/></svg><time></time></span></header>
+
+<div id="ctl" class="glass" role="toolbar" aria-label="Group"></div>
+<div id="lay" class="glass pop"></div>
+<div id="save" class="glass pop"></div>
+<div id="card" class="glass pop" role="dialog" aria-label="Joindow"></div>
+<div id="clip" class="glass pop" role="dialog" aria-label="Clipboard"></div>
+<div id="edit" class="glass pop" role="dialog" aria-label="Edit file"></div>
+<div id="peek" class="glass pop"></div>
+<nav id="dock" class="glass" aria-label="Dock"></nav>
+<div id="toast" class="glass" role="status"><span></span><button class="rb t">Undo</button></div>
+<div id="tip" class="glass"></div>
+<aside class="g" aria-label="Mockup guide"></aside>
+<script src="app.js"></script>
+</body>
+</html>
