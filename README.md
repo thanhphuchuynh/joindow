@@ -1,5 +1,7 @@
 # Joindow
 
+[Try the browser demo](https://joindow.lab.occuc.com/demo/) · [Website](https://joindow.lab.occuc.com/) · [Contribute](CONTRIBUTING.md) · [Report a security issue](SECURITY.md)
+
 Joins windows into one, and a few quick things for what's under your pointer. For macOS 14 or later. Open source, MIT.
 
 **Join windows:** hold ⇧ and drag a window beside another. Glass reaches between them. When it connects, let go and they're one large window. A normal drag never joins.
@@ -27,11 +29,19 @@ Every edit saves a new copy next to the original. Undo moves that copy to the Tr
 
 **Shortcuts:** change any of these in Settings, under Shortcuts. Press keys together, or tap ⇧, ⌃, ⌥ or ⌘ twice. You can also add keys to minimise the group you're in, fill the screen, go to the next layout or separate it, and choose which key to hold for joining and for the Dock.
 
+## Privacy and permissions
+
+Accessibility lets Joindow move and resize windows and respond to shortcuts. Screen Recording is optional for window previews. You can try the [browser demo](https://joindow.lab.occuc.com/demo/) without granting either permission.
+
+Clipboard history may contain sensitive text or pictures from apps that don't mark them as private. Review the retention and excluded app settings before using it. Please keep real clipboard contents out of bug reports.
+
 ## Build
 
-Needs Apple's command line tools (`xcode-select --install`), not Xcode.
+Use Apple's command line tools (`xcode-select --install`) with Swift 6 or newer.
 
 ```sh
+git clone https://github.com/thanhphuchuynh/joindow.git
+cd joindow
 ./macos/build.sh
 open macos/dist/Joindow.app
 ```
