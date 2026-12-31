@@ -17,7 +17,7 @@ Joins windows into one, and a few quick things for what's under your pointer. Fo
 - Saved groups open again from the menu bar, starting apps that are closed.
 - Open groups come back by themselves after Joindow or your Mac restarts, as long as their windows are open again. Turn on Open at login for that. You can turn it off in Settings, under Windows.
 
-**See an app's windows:** hold ⇧ and point at it in the Dock. Click a window to bring it forward, or close it from its corner. The pictures are optional and need Screen Recording.
+**See an app's windows:** hold ⇧ and point at it in the Dock. You see all of them, even minimised ones. Click a window to bring it forward, or close it from its corner. With more than eight, type to find one. The pictures are optional and need Screen Recording.
 
 **Clipboard:** press ⇧ twice anywhere to see what you copied. Type to search, ↑↓ to choose, ↩ to paste. Pin what you use often. Passwords that apps mark as private are never kept. In Settings you choose how much it keeps and for how long, whether pictures and files count, which apps it ignores, and whether choosing an item pastes it.
 
@@ -29,11 +29,15 @@ Joins windows into one, and a few quick things for what's under your pointer. Fo
 
 Blurring faces finds most of them, not always all, so look at the copy before you share it.
 
-Every edit saves a new copy next to the original. Undo moves that copy to the Trash. Nothing leaves your Mac. The clipboard history and your groups are in `~/Library/Application Support/Joindow`, readable only by you.
+Every edit saves a new copy next to the original. Undo moves that copy to the Trash. Your files, windows and clipboard never leave your Mac. The clipboard history and your groups are in `~/Library/Application Support/Joindow`, readable only by you.
 
 **Shortcuts:** change any of these in Settings, under Shortcuts. Press keys together, or tap ⇧, ⌃, ⌥ or ⌘ twice. You can also add keys to minimise the group you're in, fill the screen, go to the next layout or separate it, and choose which key to hold for joining and for the Dock.
 
+**Updates:** once a day Joindow asks GitHub whether there's a newer version and tells you once. It never downloads anything by itself. Turn it off or check now in Settings, under General.
+
 ## Privacy and permissions
+
+The update check is the only thing Joindow uses the internet for. It asks for the newest version number and sends nothing about you or your Mac, though GitHub sees your IP address, as with any website.
 
 Accessibility lets Joindow move and resize windows and respond to shortcuts. Screen Recording is optional for window previews. You can try the [browser demo](https://joindow.lab.occuc.com/demo/) without granting either permission.
 
@@ -41,7 +45,7 @@ Clipboard history may contain sensitive text or pictures from apps that don't ma
 
 ## Download
 
-[Download Joindow 0.2.1 for Apple silicon](https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.1/Joindow.dmg) · [Release notes and checksum](https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.1)
+[Download Joindow 0.2.2 for Apple silicon](https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.2/Joindow.dmg) · [Release notes and checksum](https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.2)
 
 Requires macOS 14 or later. Open the disk image and drag Joindow to Applications. This build is ad hoc signed and has not been notarized by Apple, so macOS stops it the first time. To open it, go to System Settings, then Privacy & Security, and click Open Anyway. You can also build from source below.
 
@@ -70,6 +74,10 @@ cd macos && swift run JoindowCheck
 
 `open -n macos/dist/Joindow.app --args --fit-test <pid> [pid]` runs the window code on a test app's three windows and writes `$TMPDIR/Joindow-fit-test.txt`. It closes and reopens that app, so don't point it at one you're using.
 
+`--sibling-test <pid> <pid>` checks a group when its apps have other windows too, such as two browser windows of which only one is in the group.
+
+`--update-test 0.1.0` asks GitHub as if this were that version, and prints the answer.
+
 `--clip-test` runs only the clipboard's part, without any windows, and writes `$TMPDIR/Joindow-clip-test.txt`.
 
 `--real-test <pid>` does the same with the real mouse and keyboard. It waits until nobody is using the Mac, and stops if you move the mouse.
@@ -78,7 +86,7 @@ cd macos && swift run JoindowCheck
 
 `--edit-test <folder>` uses every edit on Photo.heic, Clip.mov and Pages.pdf in that folder, through the same code as the card.
 
-`--perf-test <pid>` measures how much of the processor Joindow uses with no group, a group on screen and a group in the Dock, and writes `$TMPDIR/Joindow-perf.txt`.
+`--perf-test <pid>` measures how much of the processor Joindow uses with no group, a group on screen, in the Dock and under another window of the same app, and how much memory, and writes `$TMPDIR/Joindow-perf.txt`.
 
 Tests use the second screen when there is one.
 

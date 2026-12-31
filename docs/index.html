@@ -18,7 +18,7 @@
   <h1 class="sr">Joindow: make two windows one</h1>
   <div class="pane coral" style="--f:.8"><div class="bar"><a class="logo" href="#top"><img src="icon.svg" width="38" height="38" alt="">Joindow</a></div><div class="fit" aria-hidden="true"><span>Make</span><span>two</span></div></div>
   <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize the two halves"></div>
-  <div class="pane cobalt" style="--f:1.35"><nav class="bar" aria-label="Page"><a class="opt" href="#watch">Watch</a><a class="opt" href="#groups">Groups</a><a class="opt" href="#twice">Clipboard and edits</a><a class="opt" href="#questions">Questions</a><a class="right" href="https://github.com/thanhphuchuynh/joindow">GitHub</a><a href="#get">Download</a></nav><div class="fit" aria-hidden="true"><span>windows</span><span>one.</span></div></div>
+  <div class="pane cobalt" style="--f:1.35"><nav class="bar" aria-label="Page"><a class="opt" href="#watch">Watch</a><a class="opt" href="#groups">Groups</a><a class="opt" href="#dock">Dock</a><a class="opt" href="#twice">Clipboard and edits</a><a class="opt" href="#questions">Questions</a><a class="right" href="https://github.com/thanhphuchuynh/joindow">GitHub</a><a href="#get">Download</a></nav><div class="fit" aria-hidden="true"><span>windows</span><span>one.</span></div></div>
 </header>
 
 <main id="main">
@@ -51,9 +51,15 @@
 <div class="row">
   <section class="pane mint note"><h2>Save it</h2><p>Give a group a name. Opening it starts its apps and puts every window in its place.</p><button class="show big-only" data-go="save" type="button">Show me</button></section>
   <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Save it"></div>
-  <section class="pane coral note"><h2>See what’s open</h2><p>Hold <kbd>⇧</kbd> and point at an app in the Dock to see its windows.</p><button class="show big-only" data-go="dock" type="button">Show me</button></section>
-  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize See what’s open"></div>
-  <section class="pane sky note"><h2>Get it back</h2><p>Quit Joindow and open it again, and your groups join up by themselves.</p></section>
+  <section class="pane coral note"><h2>Get it back</h2><p>Quit Joindow and open it again, and your groups join up by themselves.</p></section>
+  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Get it back"></div>
+  <section class="pane sky note"><h2>Make it yours</h2><p>Pick clear glass, graphite or light, and choose your own keys.</p></section>
+</div>
+
+<div class="row" id="dock">
+  <div class="pane shot" style="--f:1.5"><img src="dock.jpg" width="1000" height="566" alt="A card above the Dock with the Browser’s two windows: Old Town guide, in a group, and Train times, in the Dock" loading="lazy" decoding="async"></div>
+  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize See every window"></div>
+  <section class="pane pink peek"><h2 class="huge">See every window</h2><div><p class="say">Hold <kbd>⇧</kbd> and point at an app in the Dock. All its windows show up, even minimised ones.</p><p>Click one to open it, or close it right there. If there are a lot, type to find the one you want.</p><button class="show big-only" data-go="dock" type="button">Show me</button></div></section>
 </div>
 
 <div class="row" id="twice">
@@ -73,20 +79,20 @@
 <p class="under">Every edit saves a new copy next to the original. Undo moves that copy to the Trash.</p>
 
 <div class="row" id="questions">
-  <section class="pane pink last"><h2 class="huge">Nothing leaves your Mac</h2><p class="say foot">Joindow has no network code at all, and anyone can read the code to check.</p></section>
-  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Nothing leaves your Mac"></div>
+  <section class="pane pink last"><h2 class="huge">Your things stay on your Mac</h2><p class="say foot">Joindow goes online for one thing: once a day it asks GitHub if there’s a new version. You can turn that off, and anyone can read the code to check.</p></section>
+  <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Your things stay on your Mac"></div>
   <section class="pane mist" style="--f:1.2"><h2>Questions</h2>
     <dl>
       <div><dt>What does it ask macOS for?</dt><dd>Accessibility, so it can move windows and notice the <kbd>⇧</kbd> key. Screen Recording is optional and only adds pictures of your windows.</dd></div>
-      <div><dt>Will it slow my Mac down?</dt><dd>On the Mac it was made on, it uses 19 MB of memory. With a group on screen and nothing moving, it takes 0.24% of one processor core.</dd></div>
-      <div><dt>Can I change the keys?</dt><dd>Yes, all of them, including the one you hold to join.</dd></div>
+      <div><dt>Will it slow my Mac down?</dt><dd>No. On the Mac it was made on, it uses about 25 MB of memory. With a group on screen and nothing moving, it takes about 0.3% of one processor core.</dd></div>
+      <div><dt>How do I get new versions?</dt><dd>Joindow tells you when there’s one and takes you to the download. Or click Check Now in Settings.</dd></div>
       <div><dt>Is it finished?</dt><dd>It works, but it’s new. If something goes wrong, please report it on GitHub.</dd></div>
       <div><dt>What about Windows and Linux?</dt><dd>Both are planned. The Mac app comes first.</dd></div>
     </dl></section>
 </div>
 
 <div class="row" id="get">
-  <section class="pane cobalt last"><h2 class="huge">Get Joindow</h2><div class="btns"><a class="btn" href="https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.1/Joindow.dmg">Download for Mac</a><a class="btn b" href="https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.1">Release notes</a></div><p class="fine">Version 0.2.1. Free. Apple silicon, macOS 14 or later.</p>
+  <section class="pane cobalt last"><h2 class="huge">Get Joindow</h2><div class="btns"><a class="btn" href="https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.2/Joindow.dmg">Download for Mac</a><a class="btn b" href="https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.2">Release notes</a></div><p class="fine">Version 0.2.2. Free. Apple silicon, macOS 14 or later.</p>
     <p class="foot warn"><b>The first time, macOS will stop it from opening,</b> because Apple hasn’t checked this app. To open it, go to System Settings, then Privacy &amp; Security, and click Open Anyway.</p></section>
   <div class="gap" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Get Joindow"></div>
   <section class="pane ink last"><h2>Or build it</h2><p class="fine">You need Apple’s command line tools. If they’re missing, run <code>xcode-select --install</code> first.</p>

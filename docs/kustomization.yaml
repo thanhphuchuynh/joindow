@@ -5,7 +5,7 @@ generatorOptions:
 # Each of these may hold 1 MiB, so every one carries one of the three videos.
 configMapGenerator:
   - name: site
-    files: [index.html, page.js, style.css, icon.svg, trip.mp4, trip.jpg, report.jpg, website.jpg]
+    files: [index.html, page.js, style.css, icon.svg, trip.mp4, trip.jpg, dock.jpg, report.jpg, website.jpg]
   - name: demo
     files: [demo/index.html, demo/app.js, demo/style.css, demo/icon.svg, demo/reach.jpg, demo/report.mp4]
   - name: fonts
