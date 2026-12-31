@@ -1,0 +1,31 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: swift run JoindowCheck
+        working-directory: macos
+      - run: ./macos/build.sh
+      - run: codesign --verify --strict macos/dist/Joindow.app
+  website:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: kubectl kustomize docs > /dev/null
+      - run: node --check docs/page.js && node --check docs/demo/app.js
