@@ -35,6 +35,12 @@ Accessibility lets Joindow move and resize windows and respond to shortcuts. Scr
 
 Clipboard history may contain sensitive text or pictures from apps that don't mark them as private. Review the retention and excluded app settings before using it. Please keep real clipboard contents out of bug reports.
 
+## Download
+
+[Download Joindow 0.2.0 for Apple silicon](https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.0/Joindow.dmg) · [Release notes and checksum](https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.0)
+
+Requires macOS 14 or later. Open the disk image and drag Joindow to Applications. This build is ad hoc signed and has not been notarized by Apple, so macOS may block it. You can also build from source below.
+
 ## Build
 
 Use Apple's command line tools (`xcode-select --install`) with Swift 6 or newer.

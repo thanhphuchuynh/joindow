@@ -121,11 +121,12 @@
   <div class="wrap install">
     <img src="icon.svg" width="96" height="96" alt="">
     <h2>Get Joindow</h2>
-    <p>Free and open source for macOS 14 or later.</p>
-    <p class="go"><a class="btn solid wide" href="#try">Try the demo</a><a class="btn" href="https://github.com/thanhphuchuynh/joindow">View on GitHub</a></p>
+    <p>Version 0.2.0 · Apple silicon · macOS 14 or later</p>
+    <p class="go"><a class="btn solid" href="https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.0/Joindow.dmg">Download for macOS</a><a class="btn" href="https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.0">Release notes</a></p>
+    <p class="signing">This build is ad hoc signed and hasn’t been notarized by Apple. macOS may block it from opening.</p>
     <details class="term">
       <summary>Build from source</summary>
-      <p>Until the first release, you’ll need to build Joindow on your Mac. In Terminal, run <code>xcode-select --install</code> if you need Apple’s Command Line Tools. Then paste these commands:</p>
+      <p>In Terminal, run <code>xcode-select --install</code> if you need Apple’s Command Line Tools. Then paste these commands:</p>
       <div class="bar"><i class="lights"></i><span>Terminal</span><button id="copy" type="button" aria-live="polite">Copy</button></div>
       <pre id="lines"><code>git clone https://github.com/thanhphuchuynh/joindow.git
 ./joindow/macos/build.sh
