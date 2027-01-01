@@ -8,7 +8,7 @@ final class MenuModel: ObservableObject {
     @Published var groups = SavedGroups.all
     @Published var hover: String?
     let allowed = Pointer.allowed, inDock: [(title: String, open: () -> Void)]
-    var onOpen: (SavedGroup) -> Void = { _ in }, onDelete: (SavedGroup) -> Void = { _ in }, onAllow: () -> Void = {}, onMore: () -> Void = {}, onUpdate: () -> Void = {}, onDock: (Int) -> Void = { _ in }
+    var onOpen: (SavedGroup) -> Void = { _ in }, onDelete: (SavedGroup) -> Void = { _ in }, onAllow: () -> Void = {}, onMore: () -> Void = {}, onUpdate: () -> Void = {}, onQuit: () -> Void = {}, onDock: (Int) -> Void = { _ in }
     init(inDock: [(title: String, open: () -> Void)]) { self.inDock = inDock }
     func delete(_ g: SavedGroup) { groups.removeAll { $0.name == g.name }; onDelete(g) }
 }
@@ -57,7 +57,10 @@ struct MenuCard: View {
                 key("Edit a file", edit.short + (edit == .none ? "" : " on it"))
                 key("Clipboard", clips.short + (both ? " elsewhere" : ""))
             }
-            .font(.system(size: 12)).padding(.horizontal, 8).padding(.bottom, 4)
+            .font(.system(size: 12)).padding(.horizontal, 8)
+
+            Rectangle().fill(.primary.opacity(0.15)).frame(height: 1).padding(.horizontal, 8).padding(.top, 10).padding(.bottom, 4)
+            line("quit", "Quit Joindow", "", model.onQuit).help("Your windows stay open")
         }
         .font(.system(size: 13))
         .padding(10)

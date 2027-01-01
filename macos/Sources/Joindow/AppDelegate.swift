@@ -155,6 +155,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.onDock = { [weak self, weak model] i in self?.card.dismiss(); model?.inDock[i].open() }
         model.onAllow = { [weak self] in self?.card.dismiss(); self?.openPermission() }
         model.onUpdate = { [weak self] in self?.card.dismiss(); Updates.shared.open() }
+        model.onQuit = { NSApp.terminate(nil) }
         model.onMore = { [weak self] in self?.settings(.general) }
         card.show(MenuCard(model: model), near: window.convertToScreen(button.convert(button.bounds, to: nil)), side: .below, key: true)
         card.makeFirstResponder(nil)   // no ring around a button until Tab is pressed

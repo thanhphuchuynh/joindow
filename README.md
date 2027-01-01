@@ -45,7 +45,7 @@ Clipboard history may contain sensitive text or pictures from apps that don't ma
 
 ## Download
 
-[Download Joindow 0.2.2 for Apple silicon](https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.2/Joindow.dmg) · [Release notes and checksum](https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.2)
+[Download Joindow 0.2.3 for Apple silicon](https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.3/Joindow.dmg) · [Release notes and checksum](https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.3)
 
 Requires macOS 14 or later. Open the disk image and drag Joindow to Applications. This build is ad hoc signed and has not been notarized by Apple, so macOS stops it the first time. To open it, go to System Settings, then Privacy & Security, and click Open Anyway. You can also build from source below.
 
