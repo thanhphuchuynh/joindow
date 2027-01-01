@@ -12,12 +12,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ note: Notification) {
         NSApp.mainMenu = keys()
-        status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        status.button?.target = self
-        status.button?.action = #selector(clicked)
-        status.button?.sendAction(on: [.leftMouseDown, .rightMouseDown])
-        status.button?.toolTip = "Joindow"
-        showIcon()
+        addIcon()
+        lookForIcon(in: 3)
         let center = NSWorkspace.shared.notificationCenter
         center.addObserver(forName: NSWorkspace.willPowerOffNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.fit?.freeze(); self?.fit?.putBack() } }
         center.addObserver(forName: NSWorkspace.didLaunchApplicationNotification, object: nil, queue: .main) { note in
@@ -95,6 +91,56 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: Menu bar
 
+    private func addIcon() {
+        status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        if UserDefaults.standard.bool(forKey: Self.moved) { status.autosaveName = "Joindow" }
+        status.button?.target = self
+        status.button?.action = #selector(clicked)
+        status.button?.sendAction(on: [.leftMouseDown, .rightMouseDown])
+        status.button?.toolTip = "Joindow"
+        showIcon()
+    }
+
+    private static let moved = "iconMoved"
+    /// macOS hides the icons that don't fit, without a word: behind the notch, or under the menus of the app in front.
+    private var iconHidden: Bool {
+        guard let window = status.button?.window, let screen = window.screen else { return true }
+        if let left = screen.auxiliaryTopLeftArea, let right = screen.auxiliaryTopRightArea, window.frame.maxX > left.maxX, window.frame.minX < right.minX { return true }
+        return !window.occlusionState.contains(.visible)
+    }
+    /// With an app filling the screen there's no menu bar, and then a hidden icon means nothing.
+    private var menuBarShows: Bool {
+        let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
+        return list.contains { $0[kCGWindowLayer as String] as? Int == 24 && $0[kCGWindowOwnerName as String] as? String == "Window Server" }
+    }
+
+    /// New icons start on the left, where they're the first to be hidden. If ours is, move it beside the clock, and if even
+    /// that doesn't help, say how to get to Joindow without it.
+    private func lookForIcon(in seconds: Double, again: Bool = false) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { [weak self] in
+            guard let self else { return }
+            guard self.menuBarShows else { return self.lookForIcon(in: 60) }
+            guard self.iconHidden else { return }
+            // It may only have been on its way.
+            guard again else { return self.lookForIcon(in: 1.5, again: true) }
+            if !UserDefaults.standard.bool(forKey: Self.moved) {
+                UserDefaults.standard.set(true, forKey: Self.moved)
+                // Counted from the right.
+                UserDefaults.standard.set(1, forKey: "NSStatusItem Preferred Position Joindow")
+                NSStatusBar.system.removeStatusItem(self.status)
+                self.addIcon()
+                return self.lookForIcon(in: 2)
+            }
+            Toast.show("No room for the menu bar icon. Open Joindow again to find it", button: "Show") { self.openCard() }
+        }
+    }
+
+    /// Opening Joindow while it's already running shows its card, also when the icon is hidden.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        if !card.isOpen { openCard() }
+        return false
+    }
+
     private func showIcon() {
         status.button?.image = Pointer.allowed ? menuBarIcon() : NSImage(systemSymbolName: "exclamationmark.triangle", accessibilityDescription: "Joindow needs permission")
     }
@@ -149,7 +195,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if NSApp.currentEvent?.type == .rightMouseDown || NSApp.currentEvent?.modifierFlags.contains(.control) == true { card.dismiss(); return showMenu() }
         // The same click can already have closed it, as a click outside the card.
         if card.isOpen || Date().timeIntervalSince(closed) < 0.2 { return card.dismiss() }
-        guard let button = status.button, let window = button.window else { return }
+        openCard()
+    }
+
+    private func openCard() {
+        guard let button = status.button else { return }
+        // Under the icon, or in the corner where it should have been.
+        let corner = (NSScreen.screens.first { $0.frame.contains(NSEvent.mouseLocation) } ?? NSScreen.main ?? NSScreen.screens[0]).visibleFrame
+        var spot = CGRect(x: corner.maxX - 60, y: corner.maxY, width: 30, height: 24)
+        if !iconHidden, let window = button.window { spot = window.convertToScreen(button.convert(button.bounds, to: nil)) }
         let model = MenuModel(inDock: fit?.inDock ?? [])
         model.onOpen = { [weak self] g in self?.card.dismiss(); self?.fit?.open(g) }
         model.onDelete = { [weak self, weak model] g in
@@ -162,7 +216,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.onUpdate = { [weak self] in self?.card.dismiss(); Updates.shared.install() }
         model.onQuit = { NSApp.terminate(nil) }
         model.onMore = { [weak self] in self?.settings(.general) }
-        card.show(MenuCard(model: model), near: window.convertToScreen(button.convert(button.bounds, to: nil)), side: .below, key: true)
+        card.show(MenuCard(model: model), near: spot, side: .below, key: true)
         card.makeFirstResponder(nil)   // no ring around a button until Tab is pressed
         button.highlight(true)
         card.onDismiss = { [weak self, weak button] in button?.highlight(false); self?.closed = Date() }

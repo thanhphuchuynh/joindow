@@ -78,7 +78,7 @@ final class Updates: ObservableObject {
             } catch {
                 installing = false
                 problem = error.localizedDescription
-                Toast.show("Couldn’t update Joindow. \(error.localizedDescription)", button: "Download") { self.open() }
+                Toast.show(error.localizedDescription, button: "Download") { self.open() }
             }
         }
     }
