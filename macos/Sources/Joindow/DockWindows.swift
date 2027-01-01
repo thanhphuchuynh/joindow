@@ -140,7 +140,7 @@ enum Relaunch {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/bin/sh")
         // The path is passed as an argument, never as part of the script.
-        p.arguments = ["-c", "sleep 0.7; /usr/bin/open \"$0\"", Bundle.main.bundlePath]
+        p.arguments = ["-c", "n=0; while kill -0 \"$1\" 2>/dev/null && [ $n -lt 100 ]; do sleep 0.1; n=$((n+1)); done; /usr/bin/open \"$0\"", Bundle.main.bundlePath, String(getpid())]
         try? p.run()
         NSApp.terminate(nil)
     }

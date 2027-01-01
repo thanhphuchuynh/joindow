@@ -25,6 +25,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             // Its windows take a moment to open.
             for wait in [1.5, 5.0] { DispatchQueue.main.asyncAfter(deadline: .now() + wait) { Stash.rescue(bundle) } }
         }
+        Updates.shared.busy = { [weak self] in self?.panel.working == true ? "Still saving the last edit" : nil }
+        Updates.shared.unused = { [weak self] in
+            guard let self else { return false }
+            return self.fit?.groups.isEmpty != false && !self.card.isOpen && !self.panel.isOpen && self.clipboard?.panel.isOpen != true && self.dock?.panel.isOpen != true && !NSApp.windows.contains { $0.isVisible && $0.styleMask.contains(.titled) }
+        }
         Updates.shared.start()
         if Pointer.allowed { start() } else {
             Pointer.askForPermission()
@@ -54,7 +59,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         clipboard?.model.onSettings = { [weak self] in self?.settings(.clipboard) }
         shortcut = Shortcuts { [weak self] in self?.run($0) }
         fit.bringBack()
-        Toast.show("Joindow is ready. Click its icon in the menu bar to see how it works")
+        Toast.show(Updates.shared.justUpdated() ? "Joindow is updated to \(Updates.shared.mine?.description ?? "the newest version")" : "Joindow is ready. Click its icon in the menu bar to see how it works")
     }
 
     private func run(_ commands: Set<Shortcuts.Command>) {
@@ -154,7 +159,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         model.onDock = { [weak self, weak model] i in self?.card.dismiss(); model?.inDock[i].open() }
         model.onAllow = { [weak self] in self?.card.dismiss(); self?.openPermission() }
-        model.onUpdate = { [weak self] in self?.card.dismiss(); Updates.shared.open() }
+        model.onUpdate = { [weak self] in self?.card.dismiss(); Updates.shared.install() }
         model.onQuit = { NSApp.terminate(nil) }
         model.onMore = { [weak self] in self?.settings(.general) }
         card.show(MenuCard(model: model), near: window.convertToScreen(button.convert(button.bounds, to: nil)), side: .below, key: true)
@@ -169,7 +174,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if !Pointer.allowed { add("Allow Joindow in System Settings…", #selector(openPermission), to: menu); menu.addItem(.separator()) }
         add("Edit a File…", #selector(chooseFile), to: menu)
         add("Settings…", #selector(openSettings), to: menu)
-        add(Updates.shared.found.map { "Get Joindow \($0)…" } ?? "Check for Updates…", #selector(update), to: menu)
+        add(Updates.shared.found.map { "Update to Joindow \($0)" } ?? "Check for Updates…", #selector(update), to: menu)
         menu.addItem(.separator())
         menu.addItem(withTitle: "Quit Joindow", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
@@ -197,7 +202,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func openSettings() { settings(.general) }
     @objc private func update() {
-        if Updates.shared.found != nil { return Updates.shared.open() }
+        if Updates.shared.found != nil { return Updates.shared.install() }
         settings(.general)
         Updates.shared.check()
     }

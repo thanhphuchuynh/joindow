@@ -1,5 +1,6 @@
 import AVFoundation
 import AppKit
+import CryptoKit
 import JoindowCore
 import PDFKit
 
@@ -389,6 +390,16 @@ await check("GitHub's answer is read with care") {
     func read(_ s: String) -> String? { Release.version(in: Data(s.utf8))?.description }
     return read(#"{"tag_name":"v0.3.0","draft":false,"prerelease":false,"html_url":"https://elsewhere.example"}"#) == "0.3.0" && Release.page(Version("0.3")!).host == "github.com"
         && [#"{"tag_name":"v0.3.0","prerelease":true}"#, #"{"tag_name":"v0.3.0/../evil"}"#, #"{"message":"rate limit"}"#, "<html>", ""].allSatisfy { read($0) == nil }
+}
+await check("only a genuine update is accepted") {
+    let mine = Curve25519.Signing.PrivateKey(), other = Curve25519.Signing.PrivateKey(), key = mine.publicKey.rawRepresentation.base64EncodedString()
+    let zip = Data("an app".utf8), v = Version("0.3.0")!
+    func sign(_ k: Curve25519.Signing.PrivateKey, _ v: Version, _ zip: Data) -> Data { Data((try! k.signature(for: Release.message(v, zip)).base64EncodedString() + "\n").utf8) }
+    return Release.genuine(zip, sign(mine, v, zip), v, key: key)
+        && !Release.genuine(Data("another".utf8), sign(mine, v, zip), v, key: key)          // changed
+        && !Release.genuine(zip, sign(mine, Version("0.2.9")!, zip), v, key: key)           // an old one under a new number
+        && !Release.genuine(zip, sign(other, v, zip), v, key: key)                          // somebody else's
+        && !Release.genuine(zip, sign(mine, v, zip), v) && !Release.genuine(zip, Data(), v, key: key) && !Release.genuine(zip, Data("nonsense".utf8), v, key: key)
 }
 try? FileManager.default.removeItem(at: folder)
 print(failures == 0 ? "All checks passed" : "\(failures) failed")

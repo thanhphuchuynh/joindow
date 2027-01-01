@@ -33,11 +33,11 @@ Every edit saves a new copy next to the original. Undo moves that copy to the Tr
 
 **Shortcuts:** change any of these in Settings, under Shortcuts. Press keys together, or tap ⇧, ⌃, ⌥ or ⌘ twice. You can also add keys to minimise the group you're in, fill the screen, go to the next layout or separate it, and choose which key to hold for joining and for the Dock.
 
-**Updates:** once a day Joindow asks GitHub whether there's a newer version and tells you once. It never downloads anything by itself. Turn it off or check now in Settings, under General.
+**Updates:** once a day Joindow asks GitHub whether there's a newer version and tells you once. Click Update and it downloads it, checks that it's genuine, replaces itself and opens again, with your groups. In Settings, under General, you can let it do that by itself when no group is open, check now, or turn it all off.
 
 ## Privacy and permissions
 
-The update check is the only thing Joindow uses the internet for. It asks for the newest version number and sends nothing about you or your Mac, though GitHub sees your IP address, as with any website.
+Updates are the only thing Joindow uses the internet for. It asks GitHub for the newest version number, downloads that version when you want it, and sends nothing about you or your Mac, though GitHub sees your IP address, as with any website.
 
 Accessibility lets Joindow move and resize windows and respond to shortcuts. Screen Recording is optional for window previews. You can try the [browser demo](https://joindow.lab.occuc.com/demo/) without granting either permission.
 
@@ -45,9 +45,9 @@ Clipboard history may contain sensitive text or pictures from apps that don't ma
 
 ## Download
 
-[Download Joindow 0.2.3 for Apple silicon](https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.3/Joindow.dmg) · [Release notes and checksum](https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.3)
+[Download Joindow 0.2.4 for Apple silicon](https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.4/Joindow.dmg) · [Release notes and checksum](https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.4)
 
-Requires macOS 14 or later. Open the disk image and drag Joindow to Applications. This build is ad hoc signed and has not been notarized by Apple, so macOS stops it the first time. To open it, go to System Settings, then Privacy & Security, and click Open Anyway. You can also build from source below.
+Requires macOS 14 or later. Open the disk image and drag Joindow to Applications. This build has not been notarized by Apple, so macOS stops it the first time. To open it, go to System Settings, then Privacy & Security, and click Open Anyway. You can also build from source below.
 
 ## Build
 
@@ -78,6 +78,8 @@ cd macos && swift run JoindowCheck
 
 `--update-test 0.1.0` asks GitHub as if this were that version, and prints the answer.
 
+`--install-test` installs the newest version right away, as if you had clicked Update. `--install-over <app>` puts it over another copy of Joindow instead and opens nothing. Built with `-Xswiftc -DUPDATE_TEST`, it gets it from http://localhost:8471 instead, with the public key in `JOINDOW_TEST_KEY`.
+
 `--clip-test` runs only the clipboard's part, without any windows, and writes `$TMPDIR/Joindow-clip-test.txt`.
 
 `--real-test <pid>` does the same with the real mouse and keyboard. It waits until nobody is using the Mac, and stops if you move the mouse.
@@ -89,6 +91,10 @@ cd macos && swift run JoindowCheck
 `--perf-test <pid>` measures how much of the processor Joindow uses with no group, a group on screen, in the Dock and under another window of the same app, and how much memory, and writes `$TMPDIR/Joindow-perf.txt`.
 
 Tests use the second screen when there is one.
+
+## Release
+
+`./macos/release.sh` makes the files of a release in `macos/dist/release` and publishes nothing. It needs two secrets that are only on the maintainer's Mac. A certificate gives every version the same signature, so macOS keeps the Accessibility permission. An Ed25519 key signs `Joindow.zip` together with its version number, and Joindow refuses an update without that signature. Publish all four files together: `Joindow.dmg`, `Joindow.zip`, `Joindow.zip.sig` and `SHA256SUMS`.
 
 ## Layout
 

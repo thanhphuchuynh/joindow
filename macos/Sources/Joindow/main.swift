@@ -43,6 +43,15 @@ MainActor.assumeIsolated {
         Task { @MainActor in await editTest(URL(fileURLWithPath: CommandLine.arguments[i + 1])); exit(0) }
         app.run()
     }
+    if let i = CommandLine.arguments.firstIndex(of: "--install-over"), i + 1 < CommandLine.arguments.count {
+        let copy = URL(fileURLWithPath: CommandLine.arguments[i + 1])
+        Task { @MainActor in
+            _ = await Updates.shared.test(as: "0.0.1")
+            guard let v = Updates.shared.found else { print("found nothing"); exit(1) }
+            do { try await Installer.install(v, over: copy); print("installed \(v)"); exit(0) } catch { print(error.localizedDescription); exit(1) }
+        }
+        app.run()
+    }
     if let i = CommandLine.arguments.firstIndex(of: "--update-test"), i + 1 < CommandLine.arguments.count {
         Task { @MainActor in print(await Updates.shared.test(as: CommandLine.arguments[i + 1])); exit(0) }
         app.run()
@@ -70,6 +79,7 @@ MainActor.assumeIsolated {
     let delegate = AppDelegate()
     app.delegate = delegate
     app.setActivationPolicy(.accessory)
+    if CommandLine.arguments.contains("--install-test") { Task { @MainActor in try? await Task.sleep(for: .seconds(2)); await Updates.shared.installNow() } }
     if CommandLine.arguments.contains("--menu-test") { Task { @MainActor in await delegate.menuTest() } }
     withExtendedLifetime(delegate) { app.run() }
 }

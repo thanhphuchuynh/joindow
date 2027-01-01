@@ -151,6 +151,7 @@ private struct GeneralSettings: View {
     @ObservedObject private var updates = Updates.shared
     @AppStorage("look") private var look = Look.glass.rawValue
     @AppStorage(Updates.setting) private var checks = true
+    @AppStorage(Updates.alone) private var alone = false
     private var mine: String { updates.mine?.description ?? "unknown" }
 
     var body: some View {
@@ -174,10 +175,12 @@ private struct GeneralSettings: View {
         Section { Toggle("Open at login", isOn: Binding(get: { model.login }, set: { model.openAtLogin($0) })) }
         Section("Updates") {
             Toggle(isOn: $checks) { Text("Check for updates"); Text("Once a day, Joindow asks GitHub for the newest version. It sends nothing about you.") }
+            Toggle(isOn: $alone) { Text("Install updates automatically"); Text("When you have no group open. Otherwise Joindow asks you first.") }.disabled(!checks)
             LabeledContent {
                 switch updates.state {
                 case .looking: ProgressView().controlSize(.small)
-                case .found: Button("See It on GitHub…") { updates.open() }
+                case .found where updates.installing: ProgressView().controlSize(.small)
+                case .found: HStack { Button("What’s New") { updates.open() }; Button("Update Now") { updates.install() }.buttonStyle(.borderedProminent) }
                 default: Button("Check Now") { updates.check() }
                 }
             } label: {
@@ -185,7 +188,7 @@ private struct GeneralSettings: View {
                 case .idle: Text("Version \(mine)")
                 case .looking: Text("Checking…")
                 case .newest: Text("Version \(mine)"); Text("You have the newest one")
-                case .found(let v): Text("Joindow \(v.description) is out"); Text("You have \(mine)")
+                case .found(let v): Text(updates.installing ? "Updating to \(v.description)…" : "Joindow \(v.description) is out"); Text(updates.problem ?? "You have \(mine)")
                 case .failed: Text("Couldn’t check"); Text("GitHub didn’t answer. Try again in a while.")
                 }
             }

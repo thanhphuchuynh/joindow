@@ -156,10 +156,11 @@ class CardPanel: FloatingPanel {
 
 final class EditPanel: CardPanel {
     private var model: EditModel?
+    var working: Bool { model?.busy == true }
 
     @discardableResult
     func show(_ url: URL, kind: FileKind, near target: CGRect) -> EditModel? {
-        if model?.busy == true { Toast.show("Still saving the last edit"); return nil }
+        if working { Toast.show("Still saving the last edit"); return nil }
         let model = EditModel(url, kind: kind)
         model.onClose = { [weak self] in self?.dismiss() }
         mayClose = { [weak model] in model?.busy != true && model?.picking != true }

@@ -17,6 +17,6 @@ if [[ -n "$JOINDOW_DEV" ]]; then
   # Any app could claim that id, so never share a build made this way.
   codesign --force --sign - -r='designated => identifier "app.joindow.Joindow"' "$app"
 else
-  codesign --force --sign "${JOINDOW_SIGN_ID:--}" "$app"
+  codesign --force --timestamp=none ${JOINDOW_SIGN_KEYCHAIN:+--keychain} ${JOINDOW_SIGN_KEYCHAIN:+"$JOINDOW_SIGN_KEYCHAIN"} --sign "${JOINDOW_SIGN_ID:--}" "$app"
 fi
 echo "Built $PWD/$app"

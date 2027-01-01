@@ -29,7 +29,7 @@ struct MenuCard: View {
             .padding(.leading, 6).padding(.trailing, 2).padding(.bottom, 8)
 
             if let new = updates.found {
-                line("update", "Joindow \(new) is out", "See it", model.onUpdate).padding(.bottom, 8)
+                line("update", updates.installing ? "Updating Joindow…" : "Joindow \(new) is out", updates.installing ? "" : "Update", model.onUpdate).padding(.bottom, 8)
             }
             if !model.allowed {
                 Text("Joindow needs “\(Pointer.permissionName)” to move windows and see which file you point at.").fixedSize(horizontal: false, vertical: true).foregroundStyle(.primary.opacity(0.8)).padding(.horizontal, 8)
