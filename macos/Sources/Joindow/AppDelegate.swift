@@ -8,7 +8,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let panel = EditPanel(), card = CardPanel(), window = Settings()
     private var shortcut: Shortcuts?
     private var dock: DockWindows?, fit: FitWindows?, clipboard: Clipboard?
-    private var permissionTimer: Timer?, closed = Date.distantPast
+    private var permissionTimer: Timer?, closed = Date.distantPast, asked = false
 
     func applicationDidFinishLaunching(_ note: Notification) {
         NSApp.mainMenu = keys()
@@ -28,6 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         Updates.shared.start()
         if Pointer.allowed { start() } else {
+            Pointer.forgetOldPermission()
             Pointer.askForPermission()
             waitForPermission()
         }
@@ -73,13 +74,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func waitForPermission() {
+        var turns = 0, asking = false
         permissionTimer = .scheduledTimer(withTimeInterval: 1.5, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated {
-                guard let self, Pointer.allowed else { return }
-                self.permissionTimer?.invalidate()
-                self.card.dismiss()
-                self.start()
-                self.showIcon()
+                guard let self else { return }
+                if Pointer.allowed {
+                    self.permissionTimer?.invalidate()
+                    self.card.dismiss()
+                    self.start()
+                    self.showIcon()
+                    return
+                }
+                // You may just have allowed it without macOS telling us. Only worth asking while System Settings is open.
+                turns += 1
+                guard turns % 2 == 0, !asking, !NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.systempreferences").isEmpty else { return }
+                asking = true
+                Task {
+                    let yes = await Pointer.allowedForNew()
+                    asking = false
+                    // Once is enough, so it can never go round in circles.
+                    guard yes, !Pointer.allowed, Date().timeIntervalSince(UserDefaults.standard.object(forKey: "reopenedForPermission") as? Date ?? .distantPast) > 60 else { return }
+                    UserDefaults.standard.set(Date(), forKey: "reopenedForPermission")
+                    Relaunch.now()
+                }
             }
         }
     }
@@ -242,6 +259,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func openPermission() {
+        // Asking a second time means the switch didn't do it, so start over with a new one.
+        if asked { Pointer.forgetOldPermission(always: true) }
+        asked = true
         Pointer.askForPermission()
         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!)
     }

@@ -3,6 +3,9 @@ import AppKit
 // A small helper that puts windows back if Joindow ends while a group is in the Dock.
 if let i = CommandLine.arguments.firstIndex(of: "--guard"), i + 1 < CommandLine.arguments.count, let pid = pid_t(CommandLine.arguments[i + 1]) { Stash.guardProcess(pid) }
 
+// Says whether macOS allows Joindow to move windows. A running app isn't always told when that changes, but a new one knows.
+if CommandLine.arguments.contains("--allowed") { exit(AXIsProcessTrusted() ? 0 : 1) }
+
 MainActor.assumeIsolated {
     if let i = CommandLine.arguments.firstIndex(of: "--lookup"), i + 1 < CommandLine.arguments.count {
         Pointer.test(CommandLine.arguments[i + 1])

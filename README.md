@@ -45,7 +45,7 @@ Clipboard history may contain sensitive text or pictures from apps that don't ma
 
 ## Download
 
-[Download Joindow 0.2.5 for Apple silicon](https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.5/Joindow.dmg) · [Release notes and checksum](https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.5)
+[Download Joindow 0.2.6 for Apple silicon](https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.6/Joindow.dmg) · [Release notes and checksum](https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.6)
 
 Requires macOS 14 or later. Open the disk image and drag Joindow to Applications. This build has not been notarized by Apple, so macOS stops it the first time. To open it, go to System Settings, then Privacy & Security, and click Open Anyway. You can also build from source below.
 
@@ -108,6 +108,7 @@ Tests use the second screen when there is one.
 
 - macOS gives each minimised window its own place in the Dock. To have one for a group, Joindow minimises a picture of it while the real windows wait just past the edge of the screen. If Joindow crashes or is forced to quit, a small helper puts them back.
 - Windows that can't be resized can't join.
+- macOS ties a permission to an app's signature. When a build is signed in another way, the old switch in System Settings still looks on but counts for nothing. Joindow then removes its own old entry once, with `tccutil`, so macOS asks again.
 - macOS hides menu bar icons that don't fit, for example behind the notch. If that happens to Joindow's, it moves it beside the system's icons. Opening Joindow again always shows its card.
 - After a restart of the Mac, a window is recognised by its title or file, or because it's its app's only one. A group still waits five minutes for windows that aren't open yet. If you moved a window while Joindow was closed, it stays out of its group.
 

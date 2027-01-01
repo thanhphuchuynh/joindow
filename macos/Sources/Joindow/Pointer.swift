@@ -14,6 +14,40 @@ enum Pointer {
         else { "Accessibility" }
     }
 
+    /// macOS ties a permission to an app's signature. After a version signed in another way, the old switch in System Settings
+    /// still looks on but counts for nothing, and turning it off and on doesn't help. So take it out once, and macOS makes a new one.
+    static func forgetOldPermission(always: Bool = false) {
+        guard !allowed, let id = Bundle.main.bundleIdentifier else { return }
+        let key = "askedAs", mine = signature
+        guard always || UserDefaults.standard.string(forKey: key) != mine else { return }
+        UserDefaults.standard.set(mine, forKey: key)
+        for service in ["Accessibility"] + (CGPreflightScreenCaptureAccess() ? [] : ["ScreenCapture"]) {
+            let p = Process()
+            p.executableURL = URL(fileURLWithPath: "/usr/bin/tccutil")
+            p.arguments = ["reset", service, id]
+            p.standardOutput = FileHandle.nullDevice
+            p.standardError = FileHandle.nullDevice
+            if (try? p.run()) != nil { p.waitUntilExit() }
+        }
+    }
+    /// The same question, asked by a fresh copy of Joindow.
+    nonisolated static func allowedForNew() async -> Bool {
+        await withCheckedContinuation { c in
+            let p = Process()
+            p.executableURL = Bundle.main.executableURL
+            p.arguments = ["--allowed"]
+            p.terminationHandler = { c.resume(returning: $0.terminationStatus == 0) }
+            do { try p.run() } catch { p.terminationHandler = nil; c.resume(returning: false) }
+        }
+    }
+    /// What macOS recognises this app by.
+    private static var signature: String {
+        var me: SecCode?, still: SecStaticCode?, rule: SecRequirement?, text: CFString?
+        guard SecCodeCopySelf([], &me) == errSecSuccess, let me, SecCodeCopyStaticCode(me, [], &still) == errSecSuccess, let still,
+              SecCodeCopyDesignatedRequirement(still, [], &rule) == errSecSuccess, let rule, SecRequirementCopyString(rule, [], &text) == errSecSuccess else { return "unknown" }
+        return text as String? ?? "unknown"
+    }
+
     static func askForPermission() {
         _ = AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary)
     }
