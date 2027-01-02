@@ -280,6 +280,8 @@ enum Tip {
         return p
     }()
     static var text: String? { state.shown ? state.text : nil }
+    /// Room for the shadow, or the window cuts it off in a square.
+    private static let shade: CGFloat = 36
 
     /// `go` means letting go now does something.
     static func show(_ text: String?, go: Bool = false) {
@@ -295,7 +297,7 @@ enum Tip {
         let p = NSEvent.mouseLocation, size = CGSize(width: 340, height: 60)
         let screen = NSScreen.screens.first { $0.frame.contains(p) }?.frame ?? .infinite
         let words = (text as NSString).size(withAttributes: [.font: NSFont.systemFont(ofSize: 13, weight: .semibold)]).width + 50
-        panel.setFrame(CGRect(x: min(p.x + 8, screen.maxX - words), y: max(p.y - 70, screen.minY), width: size.width, height: size.height), display: true)
+        panel.setFrame(CGRect(x: min(p.x + 8, screen.maxX - words), y: max(p.y - 70, screen.minY), width: size.width, height: size.height).insetBy(dx: -shade, dy: -shade), display: true)
         if !panel.isVisible { panel.orderFrontRegardless() }
         if !state.shown { state.shown = true }
     }
@@ -311,7 +313,7 @@ enum Tip {
                 .rim(Look.current, Capsule())
                 .scaleEffect(state.shown ? 1 : 0.7, anchor: .topLeading).opacity(state.shown ? 1 : 0)
                 .animation(.spring(duration: 0.25, bounce: 0.25), value: state.shown)
-                .padding(10).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .padding(10 + Tip.shade).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
     }
 }

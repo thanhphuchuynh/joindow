@@ -106,9 +106,9 @@ struct MenuCard: View {
     }
 }
 
-/// The icon's shape in one colour, for the menu bar: two windows with glass between them.
+/// The icon's shape in one colour, for the menu bar: two windows with glass between them. A dot means it waits for you.
 @MainActor
-func menuBarIcon() -> NSImage {
+func menuBarIcon(waiting: Bool = false) -> NSImage {
     let image = NSImage(size: NSSize(width: 21, height: 16), flipped: true) { _ in
         let p = NSBezierPath()
         func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x * 0.86 + 0.2, y: y * 0.86 + 0.3) }
@@ -123,9 +123,17 @@ func menuBarIcon() -> NSImage {
         p.lineJoinStyle = .round
         NSColor.black.setStroke()
         p.stroke()
+        if waiting {
+            let dot = CGRect(x: 14, y: 0, width: 7, height: 7)
+            NSGraphicsContext.current?.compositingOperation = .clear
+            NSBezierPath(ovalIn: dot.insetBy(dx: -1.6, dy: -1.6)).fill()
+            NSGraphicsContext.current?.compositingOperation = .sourceOver
+            NSColor.black.setFill()
+            NSBezierPath(ovalIn: dot).fill()
+        }
         return true
     }
     image.isTemplate = true
-    image.accessibilityDescription = "Joindow"
+    image.accessibilityDescription = waiting ? "Joindow needs permission" : "Joindow"
     return image
 }

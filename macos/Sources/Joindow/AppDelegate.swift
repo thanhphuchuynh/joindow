@@ -5,7 +5,7 @@ import UniformTypeIdentifiers
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var status: NSStatusItem!
-    private let panel = EditPanel(), card = CardPanel(), window = Settings()
+    private let panel = EditPanel(), card = CardPanel(), window = Settings(), welcome = Welcome()
     private var shortcut: Shortcuts?
     private var dock: DockWindows?, fit: FitWindows?, clipboard: Clipboard?
     private var permissionTimer: Timer?, closed = Date.distantPast, asked = false
@@ -27,10 +27,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return self.fit?.groups.isEmpty != false && !self.card.isOpen && !self.panel.isOpen && self.clipboard?.panel.isOpen != true && self.dock?.panel.isOpen != true && !NSApp.windows.contains { $0.isVisible && $0.styleMask.contains(.titled) }
         }
         Updates.shared.start()
-        if Pointer.allowed { start() } else {
+        welcome.joined = { [weak self] pid in self?.fit?.groups.contains { $0.wins.values.filter { $0.pid == pid }.count > 1 } == true }
+        welcome.part = { [weak self] pid in self?.fit?.groups.filter { $0.wins.values.contains { $0.pid == pid } }.forEach { self?.fit?.end($0) } }
+        welcome.onAllow = { [weak self] in self?.openPermission() }
+        let before = Welcome.state
+        if Pointer.allowed {
+            start()
+            // It may have been opened again halfway through, for the permission to count.
+            if before == "open" { welcome.show(.practice) } else { Welcome.state = "done" }
+        } else {
             Pointer.forgetOldPermission()
-            Pointer.askForPermission()
             waitForPermission()
+            if before == "done" { welcome.show(.allow, again: true) } else { Welcome.state = "open"; welcome.show(.hello) }
         }
     }
 
@@ -40,6 +48,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        welcome.quit()
         fit?.writeNow()
         fit?.putBack()
         clipboard?.saveNow()
@@ -56,7 +65,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         clipboard?.model.onSettings = { [weak self] in self?.settings(.clipboard) }
         shortcut = Shortcuts { [weak self] in self?.run($0) }
         fit.bringBack()
-        Toast.show(Updates.shared.justUpdated() ? "Joindow is updated to \(Updates.shared.mine?.description ?? "the newest version")" : "Joindow is ready. Click its icon in the menu bar to see how it works")
+        let updated = Updates.shared.justUpdated()
+        // The welcome window says enough.
+        if welcome.isOpen || Welcome.state == "open" { return }
+        Toast.show(updated ? "Joindow is updated to \(Updates.shared.mine?.description ?? "the newest version")" : "Joindow is ready. Click its icon in the menu bar to see how it works")
     }
 
     private func run(_ commands: Set<Shortcuts.Command>) {
@@ -83,6 +95,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     self.card.dismiss()
                     self.start()
                     self.showIcon()
+                    self.welcome.allowed()
                     return
                 }
                 // You may just have allowed it without macOS telling us. Only worth asking while System Settings is open.
@@ -159,7 +172,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func showIcon() {
-        status.button?.image = Pointer.allowed ? menuBarIcon() : NSImage(systemSymbolName: "exclamationmark.triangle", accessibilityDescription: "Joindow needs permission")
+        status.button?.image = menuBarIcon(waiting: !Pointer.allowed)
     }
 
     /// For development: `--menu-test` starts Joindow as usual, opens this card, and saves a picture of it.
@@ -262,7 +275,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Asking a second time means the switch didn't do it, so start over with a new one.
         if asked { Pointer.forgetOldPermission(always: true) }
         asked = true
-        Pointer.askForPermission()
+        // Joindow is in the list already, and macOS's own message can end up behind other windows. Not checked before macOS 15.
+        if #available(macOS 15, *) {} else { Pointer.askForPermission() }
         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!)
     }
 
@@ -285,6 +299,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         clipboard?.panel.dismiss()
         window.onAllow = { [weak self] in self?.openPermission() }
         window.onFile = { [weak self] in self?.chooseFile() }
+        window.onWelcome = { [weak self] in if Pointer.allowed { self?.welcome.show(.hello) } else { self?.welcome.show(.allow) } }
         window.show(clipboard: clipboard, page: page)
     }
 

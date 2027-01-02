@@ -11,6 +11,7 @@ MainActor.assumeIsolated {
         Pointer.test(CommandLine.arguments[i + 1])
         exit(0)
     }
+    if let i = CommandLine.arguments.firstIndex(of: "--practice"), case let n = CommandLine.arguments[(i + 1)...].compactMap({ Int($0) }), n.count == 8 { Practice.run(n) }
     let app = NSApplication.shared
     if let i = CommandLine.arguments.firstIndex(of: "--card-test"), i + 2 < CommandLine.arguments.count, let pid = pid_t(CommandLine.arguments[i + 1]) {
         app.setActivationPolicy(.accessory)

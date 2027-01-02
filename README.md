@@ -35,6 +35,8 @@ Every edit saves a new copy next to the original. Undo moves that copy to the Tr
 
 **Updates:** once a day Joindow asks GitHub whether there's a newer version and tells you once. Click Update and it downloads it, checks that it's genuine, replaces itself and opens again, with your groups. In Settings, under General, you can let it do that by itself when no group is open, check now, or turn it all off.
 
+**First time:** a welcome window shows how joining works, takes you to the one permission it needs, and gives you two small windows to practise with. You can open it again in Settings, under General.
+
 ## Privacy and permissions
 
 Updates are the only thing Joindow uses the internet for. It asks GitHub for the newest version number, downloads that version when you want it, and sends nothing about you or your Mac, though GitHub sees your IP address, as with any website.
@@ -45,7 +47,7 @@ Clipboard history may contain sensitive text or pictures from apps that don't ma
 
 ## Download
 
-[Download Joindow 0.2.6 for Apple silicon](https://github.com/thanhphuchuynh/joindow/releases/download/v0.2.6/Joindow.dmg) · [Release notes and checksum](https://github.com/thanhphuchuynh/joindow/releases/tag/v0.2.6)
+[Download Joindow 0.3.0 for Apple silicon](https://github.com/thanhphuchuynh/joindow/releases/download/v0.3.0/Joindow.dmg) · [Release notes and checksum](https://github.com/thanhphuchuynh/joindow/releases/tag/v0.3.0)
 
 Requires macOS 14 or later. Open the disk image and drag Joindow to Applications. This build has not been notarized by Apple, so macOS stops it the first time. To open it, go to System Settings, then Privacy & Security, and click Open Anyway. You can also build from source below.
 

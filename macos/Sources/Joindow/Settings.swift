@@ -9,7 +9,7 @@ final class Settings: NSObject, NSWindowDelegate {
     private var window: NSWindow?
     private weak var clipboard: Clipboard?
     private var model: SettingsModel?
-    var onAllow: () -> Void = {}, onFile: () -> Void = {}
+    var onAllow: () -> Void = {}, onFile: () -> Void = {}, onWelcome: () -> Void = {}
 
     func show(clipboard: Clipboard?, page: SettingsModel.Page) {
         self.clipboard = clipboard
@@ -17,6 +17,7 @@ final class Settings: NSObject, NSWindowDelegate {
             let model = SettingsModel()
             model.onAllow = { [weak self] in self?.onAllow() }
             model.onFile = { [weak self] in self?.onFile() }
+            model.onWelcome = { [weak self] in self?.onWelcome() }
             self.model = model
             let w = NSWindow(contentRect: CGRect(x: 0, y: 0, width: 700, height: 740), styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView], backing: .buffered, defer: true)
             let host = NSHostingController(rootView: SettingsView(model: model))
@@ -75,7 +76,7 @@ final class SettingsModel: ObservableObject {
     @Published var records = false
     @Published var login = false
     let clips = ClipSettingsModel(nil), shortcuts = ShortcutsModel()
-    var onAllow: () -> Void = {}, onFile: () -> Void = {}
+    var onAllow: () -> Void = {}, onFile: () -> Void = {}, onWelcome: () -> Void = {}
     func refresh() { moves = Pointer.allowed; records = CGPreflightScreenCaptureAccess(); login = SMAppService.mainApp.status == .enabled; shortcuts.refresh() }
     func openAtLogin(_ on: Bool) {
         do { if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() } } catch { Toast.show("macOS didn’t allow it: \(error.localizedDescription)") }
@@ -199,6 +200,7 @@ private struct GeneralSettings: View {
         }
         Section {
             LabeledContent { Button("Choose File…") { model.onFile() } } label: { Text("Edit a file"); Text(Shortcuts.Command.edit.trigger == .none ? "A photo, video or PDF" : "Or press \(Shortcuts.Command.edit.trigger.spoken) on a photo, video or PDF in Finder") }
+            LabeledContent { Button("Show…") { model.onWelcome() } } label: { Text("How Joindow works"); Text("The welcome window, with two windows to practise on") }
             LabeledContent { Button("Quit") { NSApp.terminate(nil) } } label: { Text("Quit Joindow"); Text("Your windows stay open") }
         }
     }
